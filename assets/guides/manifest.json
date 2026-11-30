@@ -1,0 +1,65 @@
+{
+  "version": "2.0.0",
+  "updatedAt": "2026-11-30T00:00:00Z",
+  "checkIntervalHours": 24,
+  "officialSources": [
+    {
+      "id": "claude-code-official",
+      "provider": "claude",
+      "title": "Anthropic Claude Code Official Documentation",
+      "url": "https://code.claude.com/docs/en/how-claude-code-works.md",
+      "version": "2026-11-30",
+      "sha256": "1ac159a511e65235fd157f9499cf33594ffe0beb442178f11b5e459903469cf1"
+    },
+    {
+      "id": "openai-codex-official",
+      "provider": "codex",
+      "title": "OpenAI Codex CLI Official Documentation",
+      "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md.md",
+      "version": "2026-11-30",
+      "sha256": "9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e"
+    }
+  ],
+  "guides": [
+    {
+      "id": "collaboration",
+      "filename": "collaboration.md",
+      "title": "Multi-AI Team Collaboration & Handoff Guide",
+      "version": "2.0.0",
+      "provider": "threadrove",
+      "sha256": "b6aae85a236490f9d298c8008dd33fa9da2b1d6aa5dd391a555e5859334e8bd6"
+    },
+    {
+      "id": "author-reviewer",
+      "filename": "author-reviewer.md",
+      "title": "Cross-Provider Author/Reviewer Verification Guide",
+      "version": "2.0.0",
+      "provider": "threadrove",
+      "sha256": "ad79e9a5c76f95d7d4467b96cc6e5ef96fee2b3a7c7922c75dfcb46065e51c6c"
+    },
+    {
+      "id": "claude-defaults",
+      "filename": "claude-defaults.md",
+      "title": "Claude Code Participant Default Guide",
+      "version": "2.0.0",
+      "provider": "claude",
+      "sha256": "bb436987d9bf5669d42224915cbd52062fa6141216ca4a46c00848182d05074b"
+    },
+    {
+      "id": "codex-defaults",
+      "filename": "codex-defaults.md",
+      "title": "Codex CLI Participant Default Guide",
+      "version": "2.0.0",
+      "provider": "codex",
+      "sha256": "188fcc2f6c83481c8cbd3496daa61660f04b877864914fc2fdaf4cef9897c27c"
+    },
+    {
+      "id": "room-builder",
+      "filename": "room-builder.md",
+      "title": "Natural-Language AI Room Builder Guide",
+      "version": "2.0.0",
+      "provider": "threadrove",
+      "sha256": "f069fc44ab8ca62a83ee53dd73fc062ff8706f62b0aeb98191437f7f018c6903"
+    }
+  ]
+}
