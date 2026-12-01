@@ -1,124 +1,69 @@
 # Threadrove
 
-**Threadrove는 Claude와 ChatGPT(Codex)를 한 프로젝트 채팅방에서 쓰는 Windows·macOS 앱입니다.** 작성자에게 구현을 맡기고 검토자에게 “이 변경으로 기존 저장 파일도 잘 열리는지 확인해 줘”라고 요청해 보세요. 두 참가자의 작업 보고와 검토 결과를 같은 대화에서 볼 수 있습니다. ChatGPT만 사용해도 작성자와 검토자를 따로 둘 수 있습니다.
+**English** · [한국어](README.ko.md)
 
-**2.0.5 다운로드** · [Windows 설치판](https://github.com/padamu1/Threadrove/releases/download/v2.0.5/Threadrove-2.0.5-win-x64-setup.exe) · [Windows 포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.0.5/Threadrove-2.0.5-win-x64.zip) · [macOS Apple Silicon](https://github.com/padamu1/Threadrove/releases/download/v2.0.5/Threadrove-2.0.5-mac-arm64.dmg) · [macOS Intel](https://github.com/padamu1/Threadrove/releases/download/v2.0.5/Threadrove-2.0.5-mac-x64.dmg)
+Threadrove brings Claude and ChatGPT (Codex) into one project room on Windows and macOS. Ask an author to fix a save bug, then ask a reviewer to check whether older saves still open. You can follow the implementation, evidence, and review in one conversation. If you only use ChatGPT, two Codex participants can take the two roles.
 
-2.0.5에서는 Claude가 작업 보고를 마친 뒤 백그라운드 명령 때문에 다음 참가자가 계속 기다리던 문제를 수정했습니다. 뒤늦게 도착한 알림이 첫 보고나 검토 결과를 덮어쓰던 문제도 해결했습니다. [최신 릴리스와 변경 내역](https://github.com/padamu1/Threadrove/releases/latest)
+**Download 2.0.5** · [Windows installer](https://github.com/padamu1/Threadrove/releases/download/v2.0.5/Threadrove-2.0.5-win-x64-setup.exe) · [Windows portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.0.5/Threadrove-2.0.5-win-x64.zip) · [Mac with Apple Silicon](https://github.com/padamu1/Threadrove/releases/download/v2.0.5/Threadrove-2.0.5-mac-arm64.dmg) · [Mac with Intel](https://github.com/padamu1/Threadrove/releases/download/v2.0.5/Threadrove-2.0.5-mac-x64.dmg)
 
-![Claude 개발자가 구현 결과를 ChatGPT 리뷰어에게 인계한 채팅방](docs/media/room.png)
+Version 2.0.5 fixes a stalled handoff after Claude has delivered its report. Late background notifications also used to overwrite the first report or change the review verdict. [Latest release and notes](https://github.com/padamu1/Threadrove/releases/latest)
 
-## 첫 작업 맡기기
+![A Claude author handing implementation results to a ChatGPT reviewer](docs/media/room.png)
 
-1. 사용할 서비스의 CLI에 로그인합니다. ChatGPT만 쓴다면 **설정 → 기본 AI**에서 **ChatGPT**를 선택하고 **참가자 자동 배정**은 **기본 AI만**으로 두세요. 두 서비스를 함께 쓰려면 **확인된 AI 모두**를 선택하세요. 홈에서 **대화로 방 만들기**를 누르고 프로젝트 폴더를 고른 뒤 “작성자 한 명과 검토자 한 명으로 구성해 줘. 저장 기능 변경은 꼭 검토해 줘”처럼 역할을 설명합니다.
-2. 구성 미리보기에서 참가자와 역할을 확인하고 방을 만듭니다. 프로젝트 폴더와 수동 옵션을 직접 지정하던 분은 기존 **수동으로 만들기**를 사용할 수 있습니다.
-3. 작업 대화에서 **“저장할 때 게임이 잠시 멈춰. 원인을 찾고 고쳐 줘”**라고 요청합니다. 교차 검토가 설정된 방에서는 작성자의 보고가 끝난 뒤 검토자가 읽기 전용으로 근거를 확인합니다. 두 서비스를 쓸 수 있으면 다른 서비스에, 하나만 쓸 수 있으면 같은 서비스의 다른 참가자에게 검토를 맡길 수 있습니다.
-4. 팀을 바꾸고 싶을 때는 **방 구성** 대화를 여세요. 예를 들어 “이번 주에는 사용량을 아끼고 저장 관련 작업만 검토해 줘”라고 요청하고 미리보기를 적용합니다. 진행 중인 작업이 있으면 다음 작업에 적용하고, 이전 구성으로 되돌릴 수도 있습니다.
+## Give your room its first task
 
-**매번 모든 AI를 호출할 필요가 없습니다.** 작성자와 검토자가 한 명씩 정해진 방은 직접 지목·배정 키워드가 없는 일반 요청을 작성자에게 바로 보냅니다. 절약 설정에서는 자동 검토를 한 차례로 제한하고 검토 메시지의 대화 범위를 현재 요청부터로 좁힙니다. 실제 사용량은 작업과 서비스에 따라 달라집니다.
+1. Install and sign in to the CLI for the service you use. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
+2. For a ChatGPT-only team, select **Settings → Default AI → ChatGPT** and leave **Automatic participants** on **Default AI only**. To build a team across services, select **All verified AIs**.
+3. Choose **Create room by chat**, select your project folder, and describe the team. Try “Give me an author and a reviewer. Review every change to the save system.” Check the participants and roles in the preview, then create the room. You can also configure a room manually.
+4. In the work chat, ask “The game freezes briefly when saving. Find the cause and fix it.” In a cross-review room, the reviewer checks the author's evidence in read-only mode.
+5. Use the separate **Room setup** conversation to change how the team works. Try “Conserve quota this week and only review save-related changes.” Preview and apply the plan, schedule it for the next task, or restore the previous configuration.
 
-방 구성 기록과 공통 가이드는 Threadrove 앱 데이터에 보관합니다. 공용 프로젝트 폴더의 Markdown은 방 설정이나 가이드 갱신 대상으로 사용하지 않습니다. 앱은 시작할 때 하루 한 번 프로젝트에서 배포한 가이드 버전을 확인하고, 연결할 수 없으면 저장된 가이드나 번들 기본값을 사용합니다. 공식 문서 변경 감지는 저장소의 일일 워크플로에서 수행합니다. 검토를 마친 가이드를 배포하면 사용자 PC에서 앱을 재컴파일할 필요가 없습니다.
+## How Threadrove chooses an AI
 
-## 방에서 할 수 있는 일
+**When building a room**, Threadrove uses the automatic participant setting. With **All verified AIs**, it checks candidate services in sequence and reuses recent results. An uncached check can take up to 45 seconds per service.
 
-| 하고 싶은 일 | Threadrove의 동작 |
-| --- | --- |
-| 구현과 검토를 다른 AI에 맡기기 | 프로젝트 폴더를 공유하고 참가자별 역할과 세션을 유지합니다. 다음 담당자는 앞선 결과를 이어서 확인합니다. |
-| 독립적인 작업을 동시에 진행하기 | 매니저가 참가자별 범위를 정하고, 선행 결과가 필요한 작업은 순서대로 인계합니다. |
-| 반복되는 업무를 익숙한 담당자에게 맡기기 | 방에 등록하거나 학습한 키워드로 담당자를 고릅니다. 조건이 맞으면 별도 매니저 호출을 생략합니다. |
-| 다음 작업에도 팀의 결정을 활용하기 | 방 전용 저장소에 절차, 기억, 계획, 할 일을 보관합니다. |
-| 터미널이나 다른 도구에서 협업 요청하기 | 번들 CLI로 같은 방에 요청을 보내고 결과와 첨부를 회수합니다. |
+**When running a task**, version 2.0.5 can switch services in one specific case. In a cross-review or mixed-provider room, if a participant's CLI cannot be found and exactly one other CLI is installed, Threadrove may try that CLI. This fallback checks for the executable. Selecting **Default AI only** sets the scope of automatic room setup.
 
-## 세션을 이어가도 작업 규칙은 한 번만
+**When choosing who works next**, you can address someone by `@name` or register a routing keyword on their participant card. An idle room with one author and one reviewer can send an ordinary request straight to the author. When the app needs a manager call, it uses the existing roster. A room containing a Claude participant tries a lightweight Claude model first, even if you have since changed the default AI. A Codex-only room uses Codex. If routing fails, times out after 20 seconds, or returns an invalid response, the app uses role keywords and recent speakers to select a participant.
 
-코딩 규칙을 담은 Markdown을 매번 출력하는 개인 훅이 있나요? Threadrove가 지원하는 형식의 고정 문서 훅을 찾아 참가자에게 연결합니다. Codex에서는 처음 연결할 때 `/hooks`에서 변경된 훅만 승인하면 됩니다.
+## Follow the work
 
-| 같은 세션에서 보낸 요청 | 첫 요청 | 첫 번째 재개 | 두 번째 재개 |
-| --- | ---: | ---: | ---: |
-| Claude 요청에 포함된 고정 지침 | 1개 | 1개 | 1개 |
-| Codex 요청에 포함된 고정 지침 | 1개 | 1개 | 1개 |
-| 함께 등록한 다른 훅 | 실행 | 실행 | 실행 |
+![An example request moving from assignment to implementation and review](docs/media/handoff.gif)
 
-macOS에서 실제 Claude Code와 Codex CLI를 로컬 모의 API에 연결해 확인한 결과입니다. Codex 수치는 신뢰 승인 후의 요청입니다. 작업 규칙을 고치면 다음 요청에 새 내용이 반영됩니다. [Claude 지원 형식](#claude-참가자의-반복-지침-줄이기) · [Codex 지원 형식](#codex-참가자의-반복-지침-줄이기)
+Independent tasks can run in parallel up to the room's concurrency limit. Tasks with dependencies pass from one participant to the next. After an automatically distributed request finishes, the first assignee checks the combined result. You can add context while work is underway, use `/replace` to change the request, or stop the run. The turn limit also ends the workflow.
 
-## 방이 기억하는 담당자
+A room can learn recurring assignments. For example, if the manager twice assigns OAuth work to the same person and suggests the same keyword, a later matching request in an idle room can go directly to that person. Manually registered keywords take precedence. Economy mode limits automatic review to one round and narrows the review context to the current request.
 
-같은 방에서 민수가 OAuth 관련 업무를 반복해서 맡는다면, 매번 담당자를 고르는 AI 호출을 줄일 수 있습니다.
+## Keep long conversations manageable
 
-```mermaid
-flowchart LR
-    A["① OAuth 오류 확인"] --> B["AI 매니저 → 민수<br/>OAuth 후보 등록"]
-    B --> C["② OAuth 만료 처리"]
-    C --> D["AI 매니저 → 민수<br/>같은 키워드 확정"]
-    D --> E["③ OAuth 설정 확인"]
-    E --> F["Rust → 민수<br/>매니저 호출 0회"]
-    classDef learned fill:#d4f5df,color:#123b28,stroke:#26824e
-    class D,F learned
-```
+New rooms use each AI's own automatic compaction settings. You can set a room threshold for Claude and for both new and resumed Codex sessions. The manual compaction button applies to Claude participants.
 
-*방이 비어 있고 두 번의 단독 배정에서 매니저가 같은 키워드를 제안한 예입니다.* 참가자 카드의 **이 방의 배정 키워드**에 직접 등록하면 첫 요청부터 적용되며, 직접 등록한 키워드가 우선합니다. 이 입력란에는 직접 등록한 키워드만 표시됩니다. 자동 학습 후보와 확정된 키워드는 방에 별도로 저장되며, 확정된 키워드는 화면에 표시되지 않아도 배정에 사용됩니다. 담당자가 모호하거나 진행 중인 일이 있으면 매니저가 맥락을 확인합니다.
+The Codex manager runs separately from participant sessions in a temporary folder with an ephemeral, read-only invocation. You can set a manager-specific model and profile in Settings. Manager calls disable command execution, apps, web search, plugins, ordinary hooks, and configured MCP servers. Administrator-enforced policies still apply.
 
-## 한 요청이 협업이 되는 과정
+## Reuse participants, notes, and project rules
 
-![담당자 선택, 구현 결과 전달, 리뷰 완료 순서로 바뀌는 Threadrove 화면](docs/media/handoff.gif)
+- **Participant store.** Save a participant's name, personality, provider, and model and invite them to another room. Linked rooms share personality updates. Each room keeps its own role and model settings.
+- **Room store.** Keep procedures, memory, plans, and tasks under `skill/`, `memory/`, `plan/`, and `todo/`. Participants can read and update these Markdown files. Each directory has an automatically maintained index.
+- **Guides and setup history.** Threadrove stores these in its app data. At startup it checks for reviewed guide updates at most once a day and falls back to local or bundled guides offline. Updating guides leaves the linked project's Markdown files alone.
+- **Backups.** Back up a room's conversation, stored attachments, participant settings, and room store. Restoring creates a separate room pointing to the original project folder, with new AI sessions. Clearing the conversation preserves participants and the room store. A full reset also clears participant memory, learned keywords, and room documents.
 
-*실제 앱 렌더러에 예시 대화를 표시해 촬영했습니다.*
+### Personal instruction hooks
 
-1. **역할을 정하세요.** 채팅방에 프로젝트 폴더를 연결하고 참가자에게 개발, 리뷰, 문서 작성 등 맡을 역할을 적습니다.
-2. **원하는 결과를 말하세요.** 매니저가 먼저 작업을 나눌 수 있는지 판단합니다. 독립적인 일이 여러 개면 처음부터 담당자별 범위를 나눠 배정하고, 선행 결과가 필요한 일은 순서대로 인계합니다. 특정 참가자에게 맡기려면 `@이름`으로 부르세요.
-3. **대화하면서 조정하세요.** 보충 메시지는 대기 중인 일을 유지합니다. 진행 중인 요청을 바꾸려면 `/replace 새 요청`을 보내고, 작업을 끝내려면 **중지**를 누르세요. 이미 작성한 파일은 그대로 남습니다.
+Threadrove recognizes supported personal `UserPromptSubmit` hooks that print fixed Markdown files. For Claude, a supported example is a Bash command such as `cat ~/.claude/work-protocol.md ~/.claude/coding-rules.md`. Threadrove reads the linked files on each request and supplies the instructions to the participant. Other hooks continue to run normally.
 
-## 시작하기
+For Codex, Threadrove checks personal `$CODEX_HOME/hooks.json` and `$CODEX_HOME/config.toml`. Supported commands include `cat "$CODEX_HOME/rules.md"` on macOS and `type "%CODEX_HOME%\rules.md"` on Windows. Files must be directly under the personal configuration directory, with names containing letters, digits, dots, hyphens, or underscores. The configuration file size limit is 256 KiB.
 
-Windows는 설치 파일 또는 포터블 ZIP을, macOS는 칩에 맞는 DMG를 받으세요. 사용할 서비스의 [Claude Code](https://code.claude.com/docs/en/overview) 또는 [Codex CLI](https://developers.openai.com/codex/cli/)를 설치하고 로그인한 뒤 Threadrove를 실행합니다.
+Review and trust the changed hook once with `/hooks` in Codex. A resumed session can reuse instructions it has already received. Changes to the file, compaction, rollback, documents over 64 KiB, or missing session evidence can cause the text to be sent again.
 
-Claude 참가자가 있는 방은 Claude 경량 모델로, Codex만 있는 방은 별도의 Codex 호출로 담당자를 선택합니다. 방의 동시 실행 인원 설정 안에서 독립적인 작업을 여러 명에게 나눌 수 있습니다. 선택 호출 실패·20초 초과·잘못된 응답 시에는 역할 키워드와 최근 발언자를 바탕으로 한 명을 고릅니다. 참가자가 한 명이거나 사용자가 직접 `@이름`으로 지목하면 매니저를 거치지 않습니다.
+## Use the same room from a terminal
 
-Codex 매니저는 참가자 세션과 분리된 임시 폴더에서 `--ephemeral`로 실행합니다. 기존 Codex 연결 설정을 유지하며 앱 설정에서 매니저 전용 모델과 프로필을 지정할 수 있습니다. 매니저 호출에 한해 읽기 전용 sandbox와 명령 실행·앱·웹 검색·플러그인·일반 훅 비활성화를 적용하고 설정 파일의 MCP 서버를 비활성화합니다. 관리자가 강제한 정책은 그대로 적용됩니다. 배정 실패 시 단일 담당자 선택으로 대체했다는 안내를 표시합니다.
-
-자동으로 여러 참가자에게 분배한 요청은 담당 작업과 후속 인계가 모두 끝난 뒤 첫 담당자가 전체 결과를 통합 검증합니다. 사용자가 중지하거나 최대 발언 수에 도달하면 검증도 중지됩니다.
-
-**긴 대화의 압축 기준**은 방 설정의 **대화 압축**에서 고릅니다. 새 방의 **AI 기본 자동 압축**은 각 서비스의 자체 설정을 사용합니다. 방에 별도 기준을 지정하면 Claude뿐 아니라 Codex의 새 세션과 재개 세션에도 적용됩니다. **지금 압축**으로 수동 압축할 수 있는 대상은 Claude 참가자입니다.
-
-## 터미널에서도 같은 방으로
-
-데스크톱 앱을 열어 둔 상태에서 번들 CLI로 요청을 보내고 답변과 첨부 결과를 회수할 수 있습니다.
+Keep the desktop app open and use the bundled CLI to send a request, collect the result, or export attachments.
 
 ```sh
 threadrove-cli rooms list
-threadrove-cli send --room <ROOM_ID> --text "검색 화면의 키보드 접근성을 확인해 줘" --wait
+threadrove-cli send --room <ROOM_ID> --text "Check keyboard navigation on the search screen" --wait
 threadrove-cli result <REQUEST_ID>
 threadrove-cli attachments <REQUEST_ID> --output-dir ./results
 ```
 
-## 방 저장소와 참여자 스토어
-
-홈의 **참여자 스토어**에서 이름·성격·AI·모델을 저장하고, 방의 **+ 추가**에서 초대합니다. 방에 있는 참여자도 **참여자 스토어에 저장**으로 등록할 수 있습니다. 성격은 연결된 모든 방에 반영되고, **이 방의 역할**과 모델 설정은 방별로 유지됩니다. 연결을 해제하거나 스토어 항목을 삭제해도 마지막 성격과 방의 참여자는 남습니다. 연결된 방이 작업 중이면 스토어 수정·삭제를 차단합니다.
-
-방의 **방 저장소**에서 `skill/`, `memory/`, `plan/`, `todo/` 아래 Markdown 문서를 만들고 편집합니다. 각 폴더의 `index.md`는 자동으로 갱신됩니다. AI도 같은 문서를 읽고 갱신하며, 각 차례에 현재 문서 목록·수정 시점을 전달합니다. 편집 중 문서가 변경되면 저장·삭제를 거부하므로 다시 열어 확인하세요. 대화 초기화는 공유 문서를 유지합니다.
-
-기존 ClauChat의 앱 데이터 위치를 찾으면 `participants.json`과 `room-store/<방 ID>/`를 그대로 읽습니다. 프로젝트의 `AGENTS.md`, `CLAUDE.md`와 제공자의 자체 메모리는 덮어쓰지 않습니다. 공유 폴더는 각 방의 실행에 `--add-dir`로 연결하며 읽기 전용 모드는 유지합니다. `skill/`은 공유 절차 문서이고 Claude/Codex에 자동 설치하는 스킬 디렉터리는 아닙니다.
-
-연동 기준: [Codex CLI](https://developers.openai.com/codex/cli/reference), [Codex 프로젝트 지침](https://developers.openai.com/codex/guides/agents-md), [Claude Code CLI](https://code.claude.com/docs/en/cli-reference), [Claude Code 메모리](https://code.claude.com/docs/en/memory). Claude에는 기본 시스템 프롬프트를 유지하는 추가 프롬프트를 사용하고, Codex에는 작업 입력으로 참가자 설정을 전달합니다. 둘 다 공식 세션 재개를 사용합니다.
-
-방 설정의 **백업하기**를 누르면 대화, 보관 중인 첨부 파일, 참여자 설정, 방 저장소를 이 컴퓨터에 함께 저장합니다. 메인 화면의 **불러오기**에서 방 이름과 백업 시각을 선택하면 별도 채팅방으로 복원됩니다. 복원한 참여자는 새 AI 세션으로 시작합니다. 프로젝트 폴더는 원래 경로를 사용합니다.
-
-방 설정의 **초기화**에서는 **백업 후 전체 초기화**, **대화 초기화**, **전체 초기화** 중 하나를 선택합니다. 대화 초기화는 참여자 설정과 방 저장소를 유지합니다. 두 전체 초기화 방식은 방 이름, 프로젝트 경로, 참여자 명단과 프로필(직접 지정한 배정 키워드 포함)을 유지합니다. 대화·첨부 파일·참여자 세션과 기억·자동 학습 키워드·방 저장소를 지우고 방 설정은 기본값으로 되돌립니다.
-
-## 언어 선택
-
-CLI에서 한국어를 사용하려면 `threadrove-cli --lang ko --version`처럼 언어를 지정하세요.
-
-## Claude 참가자의 반복 지침 줄이기
-
-참가자가 요청을 처리할 때 Threadrove가 개인 Claude 설정의 `UserPromptSubmit` 훅을 확인합니다. 예를 들어 `cat ~/.claude/work-protocol.md ~/.claude/ck-code-conventions.md`처럼 고정 Markdown 파일만 출력하는 Bash 명령을 자동으로 연결합니다. 앱은 매 요청에서 설정 파일의 바이트를 비교하고 변경된 경우 다시 탐색합니다. 다른 이벤트, 조건이 붙은 훅, 스크립트 호출은 기존 방식으로 실행됩니다.
-
-연결된 문서는 각 요청에서 다시 읽어 Claude 시스템 지침에 넣습니다. 일반 Claude Code 실행에서는 원래 명령이 문서를 출력합니다. 기존 1.5.1 수동 연결도 계속 지원합니다.
-
-## Codex 참가자의 반복 지침 줄이기
-
-Threadrove는 개인 `$CODEX_HOME/hooks.json`과 `$CODEX_HOME/config.toml`의 `UserPromptSubmit`에서 고정 Markdown을 읽는 명령을 찾습니다. 예를 들어 macOS에서는 `cat "$CODEX_HOME/rules.md"`, Windows에서는 `type "%CODEX_HOME%\rules.md"` 형식을 인식합니다. 자동 연결 범위는 개인 설정 디렉터리 바로 아래의 영문·숫자·마침표·밑줄·하이픈으로 된 파일명입니다. 설정 파일의 크기 제한은 256 KiB입니다.
-
-**Codex 사용자는 자동 연결 후 `/hooks`에서 변경된 훅을 한 번 검토하고 신뢰해야 합니다.** 승인을 기다리는 동안 Codex는 해당 훅을 보류하며 다른 신뢰된 훅은 계속 실행합니다. 문서 본문만 수정하면 훅을 다시 승인할 필요가 없습니다.
-
-승인 후 같은 세션을 재개하면, 훅은 세션 기록에서 해당 문서 버전의 전달 여부를 확인합니다. 변경된 본문은 한 번 더 전달하고 압축이나 되돌리기 이후에는 다시 전달할 수 있습니다. 기존 대화에 이미 저장된 사본은 유지됩니다. 64 KiB를 넘는 문서와 전달 여부를 확인할 수 없는 경우에는 본문이 다시 출력될 수 있습니다.
+Use `threadrove-cli --lang en --version` or `--lang ko` to select the CLI language.
