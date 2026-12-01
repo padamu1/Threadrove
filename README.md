@@ -8,7 +8,7 @@ Threadrove brings Claude and ChatGPT (Codex) into one project room on Windows an
 
 Version 2.0.5 fixes a stalled handoff after Claude has delivered its report. Late background notifications also used to overwrite the first report or change the review verdict. [Latest release and notes](https://github.com/padamu1/Threadrove/releases/latest)
 
-![A Claude author handing implementation results to a ChatGPT reviewer](docs/media/room.png)
+![A Claude author handing implementation results to a ChatGPT reviewer](docs/media/room-en.png)
 
 ## Give your room its first task
 
@@ -18,9 +18,15 @@ Version 2.0.5 fixes a stalled handoff after Claude has delivered its report. Lat
 4. In the work chat, ask “The game freezes briefly when saving. Find the cause and fix it.” In a cross-review room, the reviewer checks the author's evidence in read-only mode.
 5. Use the separate **Room setup** conversation to change how the team works. Try “Conserve quota this week and only review save-related changes.” Preview and apply the plan, schedule it for the next task, or restore the previous configuration.
 
+![Room setup preview with a Codex author and a separate Codex reviewer](docs/media/setup-en.png)
+
+The preview shows who will do the work before you create the room. Here both participants use ChatGPT, with separate responsibilities for implementation and compatibility checks.
+
 ## How Threadrove chooses an AI
 
 **When building a room**, Threadrove uses the automatic participant setting. With **All verified AIs**, it checks candidate services in sequence and reuses recent results. An uncached check can take up to 45 seconds per service.
+
+![Settings with ChatGPT selected as the default and Default AI only selected for automatic participants](docs/media/assignment-en.png)
 
 **When running a task**, version 2.0.5 can switch services in one specific case. In a cross-review or mixed-provider room, if a participant's CLI cannot be found and exactly one other CLI is installed, Threadrove may try that CLI. This fallback checks for the executable. Selecting **Default AI only** sets the scope of automatic room setup.
 
@@ -28,7 +34,9 @@ Version 2.0.5 fixes a stalled handoff after Claude has delivered its report. Lat
 
 ## Follow the work
 
-![An example request moving from assignment to implementation and review](docs/media/handoff.gif)
+![An example request moving from assignment to implementation and review](docs/media/handoff-en.gif)
+
+The animation uses a sample conversation in the 2.0.5 interface. Watch the status switch from author to reviewer, then read the reviewer's verdict. In 2.0.5, if a Claude background command keeps the CLI alive after the first valid report, Threadrove gives it four seconds to exit before cleaning up the process tree. The room retains the original report and usage data for the handoff.
 
 Independent tasks can run in parallel up to the room's concurrency limit. Tasks with dependencies pass from one participant to the next. After an automatically distributed request finishes, the first assignee checks the combined result. You can add context while work is underway, use `/replace` to change the request, or stop the run. The turn limit also ends the workflow.
 
@@ -37,6 +45,10 @@ A room can learn recurring assignments. For example, if the manager twice assign
 ## Keep long conversations manageable
 
 New rooms use each AI's own automatic compaction settings. You can set a room threshold for Claude and for both new and resumed Codex sessions. The manual compaction button applies to Claude participants.
+
+![Room compaction settings with a 150k-token threshold selected](docs/media/compaction-en.png)
+
+For example, choose **150k tokens** to apply the room threshold to both new and resumed Codex sessions (2.0.4). For Claude, the room checks the threshold before a turn. If you send a request during manual compaction, it stays queued. Since 2.0.3, an unresponsive app-requested compaction times out after five minutes, and an automatic compaction timeout lets the original task continue.
 
 The Codex manager runs separately from participant sessions in a temporary folder with an ephemeral, read-only invocation. You can set a manager-specific model and profile in Settings. Manager calls disable command execution, apps, web search, plugins, ordinary hooks, and configured MCP servers. Administrator-enforced policies still apply.
 
