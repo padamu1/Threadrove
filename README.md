@@ -2,80 +2,61 @@
 
 **English** · [한국어](README.ko.md)
 
-Threadrove brings Claude and ChatGPT (Codex) into one project room on Windows and macOS. Ask an author to fix a save bug, then ask a reviewer to check whether older saves still open. You can follow the implementation, evidence, and review in one conversation. If you only use ChatGPT, two Codex participants can take the two roles.
+Threadrove connects Claude Code and Codex CLI to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**Download 2.0.5** · [Windows installer](https://github.com/padamu1/Threadrove/releases/download/v2.0.5/Threadrove-2.0.5-win-x64-setup.exe) · [Windows portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.0.5/Threadrove-2.0.5-win-x64.zip) · [Mac with Apple Silicon](https://github.com/padamu1/Threadrove/releases/download/v2.0.5/Threadrove-2.0.5-mac-arm64.dmg) · [Mac with Intel](https://github.com/padamu1/Threadrove/releases/download/v2.0.5/Threadrove-2.0.5-mac-x64.dmg)
+**[Download the latest release](https://github.com/padamu1/Threadrove/releases/latest)** · [What changed in 2.2.0](https://github.com/padamu1/Threadrove/releases/tag/v2.2.0)
 
-Version 2.0.5 fixes a stalled handoff after Claude has delivered its report. Late background notifications also used to overwrite the first report or change the review verdict. [Latest release and notes](https://github.com/padamu1/Threadrove/releases/latest)
+On Windows x64, choose the `setup.exe` installer or the portable ZIP. On macOS, check **About This Mac** and choose `mac-arm64.dmg` for Apple Silicon or `mac-x64.dmg` for Intel. Install and sign in to the CLI for each AI service you plan to use. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-![A Claude author handing implementation results to a ChatGPT reviewer](docs/media/room-en.png)
+![An author investigates an autosave freeze and a reviewer checks an older save file in the same room](docs/media/room-en-220.png)
 
-## Give your room its first task
+*All screenshots show the Threadrove 2.2.0 Windows app with example conversations and documents.*
 
-1. Install and sign in to the CLI for the service you use. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
-2. For a ChatGPT-only team, select **Settings → Default AI → ChatGPT** and leave **Automatic participants** on **Default AI only**. To build a team across services, select **All verified AIs**.
-3. Choose **Create room by chat**, select your project folder, and describe the team. Try “Give me an author and a reviewer. Review every change to the save system.” Check the participants and roles in the preview, then create the room. You can also configure a room manually.
-4. In the work chat, ask “The game freezes briefly when saving. Find the cause and fix it.” In a cross-review room, the reviewer checks the author's evidence in read-only mode.
-5. Use the separate **Room setup** conversation to change how the team works. Try “Conserve quota this week and only review save-related changes.” Preview and apply the plan, schedule it for the next task, or restore the previous configuration.
+## Give the room its first task
 
-![Room setup preview with a Codex author and a separate Codex reviewer](docs/media/setup-en.png)
+1. From the home screen, choose **Manual setup → Room setup → Official v1 · Implementation and review**. Select your project folder and choose **Create**. The author implements the change and the reviewer checks it in read-only mode.
+2. Describe the problem and what would count as a fix. For example, “Find and fix the freeze during autosave, then check that a save from the previous version still opens.” Use `@name` to address a participant directly.
+3. For a different team, choose **Create room by chat**, describe the roles, and review the preview. In an existing room, open **Room setup** to review and apply changes.
 
-The preview shows who will do the work before you create the room. Here both participants use ChatGPT, with separate responsibilities for implementation and compatibility checks.
+![Manual setup with the implementation and review preset selected](docs/media/create-en-220.png)
 
-## How Threadrove chooses an AI
+## Share notes with participants and subagents
 
-**When building a room**, Threadrove uses the automatic participant setting. With **All verified AIs**, it checks candidate services in sequence and reuses recent results. An uncached check can take up to 45 seconds per service.
+Open **Room Store** in the room sidebar to create or edit Markdown documents. For example, an author can record the reproduction steps in `memory/save-format.md`. The reviewer can open that file to see which save to test.
 
-![Settings with ChatGPT selected as the default and Default AI only selected for automatic participants](docs/media/assignment-en.png)
+| Folder | What to keep there |
+| --- | --- |
+| `skill/` | Procedures the team uses repeatedly |
+| `memory/` | Decisions, verified findings, and preferences |
+| `plan/` | Implementation steps and verification plans |
+| `todo/` | Outstanding work and open questions |
 
-**When running a task**, version 2.0.5 can switch services in one specific case. In a cross-review or mixed-provider room, if a participant's CLI cannot be found and exactly one other CLI is installed, Threadrove may try that CLI. This fallback checks for the executable. Selecting **Default AI only** sets the scope of automatic room setup.
+In 2.2.0, participants are instructed to pass the **absolute paths to room memory and relevant documents** when delegating to a subagent. If a subagent has findings to record, its parent assigns a separate output file. Another participant’s subagent can read that file directly. Each agent keeps its own conversation history. Read-only tasks return findings to the parent participant.
 
-**When choosing who works next**, you can address someone by `@name` or register a routing keyword on their participant card. An idle room with one author and one reviewer can send an ordinary request straight to the author. When the app needs a manager call, it uses the existing roster. A room containing a Claude participant tries a lightweight Claude model first, even if you have since changed the default AI. A Codex-only room uses Codex. If routing fails, times out after 20 seconds, or returns an invalid response, the app uses role keywords and recent speakers to select a participant.
+![The Room Store with a regression procedure, save-format note, autosave plan, and compatibility checklist](docs/media/memory-en-220.png)
 
-## Follow the work
+## Assign work and review results
 
-![An example request moving from assignment to implementation and review](docs/media/handoff-en.gif)
+| What you want to do | Where to find it |
+| --- | --- |
+| Distribute work | Under **Room Settings → Room manager (assignment and summaries)**, choose Automatic, Claude, or Codex. Independent assignments can run in parallel up to the room’s concurrency limit. |
+| Get a report on a final answer | Under **One-page report**, choose Claude or Codex. The default is **Off**. You can select a separate report model. The generated SVG report and a copyable summary appear below the final answer. |
+| Connect external tools | Depending on the providers in the room, you’ll see separate lists for **Claude MCP**, **Codex MCP**, and **Codex Apps**. Refresh each list and select the connections you need. |
+| Invite a participant to another room | Save their profile in the **Participant Store** on the home screen. Linked rooms share personality updates and keep their own roles. |
+| Manage a long conversation | Use the automatic compaction setting for each AI or choose a token threshold in room settings. Manual compaction is available for active Claude sessions. |
+| Back up a room | Make a backup in room settings and choose **Restore Backup** on the home screen. Threadrove restores the conversation, attachments, participants, and room documents in a separate room with fresh AI sessions. |
 
-The animation uses a sample conversation in the 2.0.5 interface. Watch the status switch from author to reviewer, then read the reviewer's verdict. In 2.0.5, if a Claude background command keeps the CLI alive after the first valid report, Threadrove gives it four seconds to exit before cleaning up the process tree. The room retains the original report and usage data for the handoff.
-
-Independent tasks can run in parallel up to the room's concurrency limit. Tasks with dependencies pass from one participant to the next. After an automatically distributed request finishes, the first assignee checks the combined result. You can add context while work is underway, use `/replace` to change the request, or stop the run. The turn limit also ends the workflow.
-
-A room can learn recurring assignments. For example, if the manager twice assigns OAuth work to the same person and suggests the same keyword, a later matching request in an idle room can go directly to that person. Manually registered keywords take precedence. Economy mode limits automatic review to one round and narrows the review context to the current request.
-
-## Keep long conversations manageable
-
-New rooms use each AI's own automatic compaction settings. You can set a room threshold for Claude and for both new and resumed Codex sessions. The manual compaction button applies to Claude participants.
-
-![Room compaction settings with a 150k-token threshold selected](docs/media/compaction-en.png)
-
-For example, choose **150k tokens** to apply the room threshold to both new and resumed Codex sessions (2.0.4). For Claude, the room checks the threshold before a turn. If you send a request during manual compaction, it stays queued. Since 2.0.3, an unresponsive app-requested compaction times out after five minutes, and an automatic compaction timeout lets the original task continue.
-
-The Codex manager runs separately from participant sessions in a temporary folder with an ephemeral, read-only invocation. You can set a manager-specific model and profile in Settings. Manager calls disable command execution, apps, web search, plugins, ordinary hooks, and configured MCP servers. Administrator-enforced policies still apply.
-
-## Reuse participants, notes, and project rules
-
-- **Participant store.** Save a participant's name, personality, provider, and model and invite them to another room. Linked rooms share personality updates. Each room keeps its own role and model settings.
-- **Room store.** Keep procedures, memory, plans, and tasks under `skill/`, `memory/`, `plan/`, and `todo/`. Participants can read and update these Markdown files. Each directory has an automatically maintained index.
-- **Guides and setup history.** Threadrove stores these in its app data. At startup it checks for reviewed guide updates at most once a day and falls back to local or bundled guides offline. Updating guides leaves the linked project's Markdown files alone.
-- **Backups.** Back up a room's conversation, stored attachments, participant settings, and room store. Restoring creates a separate room pointing to the original project folder, with new AI sessions. Clearing the conversation preserves participants and the room store. A full reset also clears participant memory, learned keywords, and room documents.
-
-### Personal instruction hooks
-
-Threadrove recognizes supported personal `UserPromptSubmit` hooks that print fixed Markdown files. For Claude, a supported example is a Bash command such as `cat ~/.claude/work-protocol.md ~/.claude/coding-rules.md`. Threadrove reads the linked files on each request and supplies the instructions to the participant. Other hooks continue to run normally.
-
-For Codex, Threadrove checks personal `$CODEX_HOME/hooks.json` and `$CODEX_HOME/config.toml`. Supported commands include `cat "$CODEX_HOME/rules.md"` on macOS and `type "%CODEX_HOME%\rules.md"` on Windows. Files must be directly under the personal configuration directory, with names containing letters, digits, dots, hyphens, or underscores. The configuration file size limit is 256 KiB.
-
-Review and trust the changed hook once with `/hooks` in Codex. A resumed session can reuse instructions it has already received. Changes to the file, compaction, rollback, documents over 64 KiB, or missing session evidence can cause the text to be sent again.
+![Room settings showing the verification workflow, assignment manager, one-page report, and report model](docs/media/settings-en-220.png)
 
 ## Use the same room from a terminal
 
-Keep the desktop app open and use the bundled CLI to send a request, collect the result, or export attachments.
+Keep the desktop app open and run the bundled CLI. Replace `ROOM_ID` with the ID from the room list, and `REQUEST_ID` with the ID returned when you send your request.
 
 ```sh
 threadrove-cli rooms list
-threadrove-cli send --room <ROOM_ID> --text "Check keyboard navigation on the search screen" --wait
-threadrove-cli result <REQUEST_ID>
-threadrove-cli attachments <REQUEST_ID> --output-dir ./results
+threadrove-cli send --room ROOM_ID --text "Check compatibility with an older save file" --wait
+threadrove-cli result REQUEST_ID
+threadrove-cli attachments REQUEST_ID --output-dir ./results
 ```
 
-Use `threadrove-cli --lang en --version` or `--lang ko` to select the CLI language.
+If the wait times out while the task is still running, use `threadrove-cli wait REQUEST_ID` to keep waiting on the same request.
