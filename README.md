@@ -4,7 +4,7 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Download the latest release](https://github.com/padamu1/Threadrove/releases/latest)** · [What changed in 2.2.5](https://github.com/padamu1/Threadrove/releases/tag/v2.2.5)
+**[Download the latest release](https://github.com/padamu1/Threadrove/releases/latest)** · [What changed in 2.6.0](https://github.com/padamu1/Threadrove/releases/tag/v2.6.0)
 
 On Windows x64, choose the `setup.exe` installer or the portable ZIP. On macOS, check **About This Mac** and choose `mac-arm64.dmg` for Apple Silicon or `mac-x64.dmg` for Intel. Install and sign in to the CLI for each AI service you plan to use. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
@@ -40,6 +40,14 @@ Open **Room Store** in the room sidebar to create or edit Markdown documents. Fo
 Participants are instructed to pass the **absolute paths to room memory and relevant documents** when delegating to a subagent. If a subagent has findings to record, its parent assigns a separate output file. Another participant’s subagent can read that file directly. Each agent keeps its own conversation history. Read-only tasks return findings to the parent participant.
 
 ![The Room Store with a regression procedure, save-format note, autosave plan, and compatibility checklist](docs/media/memory-en-220.png)
+
+## Configure the room manager
+
+In **Room Settings → Room manager (assignment and summaries)**, select Claude or Codex to choose a model or enter a model ID for this room. Leave the model blank to use Haiku for Claude or the app’s Codex manager default. **Automatic** selects the provider based on the participants. The one-page report has its own model setting.
+
+Use **Room manager instructions** to describe how this room assigns work and when the manager should ask a question. For example, in a data export room, enter “If the request leaves the file format open, ask which format to use before assigning the export.”
+
+When the manager asks, the assignment waits. A suggested reply appears in the empty chat input. If you already have a draft, choose **Use suggested reply** to append the suggestion. Edit it as needed and press **Send** to answer. Each room has its own instructions.
 
 ## Assign work and review results
 

@@ -4,7 +4,7 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[최신 버전 다운로드](https://github.com/padamu1/Threadrove/releases/latest)** · [2.2.5 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v2.2.5)
+**[최신 버전 다운로드](https://github.com/padamu1/Threadrove/releases/latest)** · [2.6.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v2.6.0)
 
 Windows x64에서는 설치용 `setup.exe` 또는 포터블 ZIP을 받으세요. macOS에서는 **이 Mac에 관하여**에서 칩을 확인한 뒤 Apple Silicon용 `mac-arm64.dmg` 또는 Intel용 `mac-x64.dmg`를 선택하세요. 사용할 AI의 CLI를 설치하고 로그인합니다. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
@@ -40,6 +40,14 @@ Windows x64에서는 설치용 `setup.exe` 또는 포터블 ZIP을 받으세요.
 참가자가 하위 에이전트에 작업을 맡길 때 **이 방의 메모리 폴더와 읽을 문서의 절대경로**를 함께 전달하도록 안내합니다. 기록할 결과가 있으면 자식별로 쓸 파일을 지정합니다. 다른 참가자의 하위 에이전트도 그 문서를 직접 읽을 수 있습니다. 각 에이전트의 대화 이력은 별도로 유지되고, 읽기 전용 작업은 발견 사항을 부모 참가자에게 반환합니다.
 
 ![방 저장소에 재현 절차, 저장 형식 메모, 작업 계획, 호환성 확인 항목을 저장한 예](docs/media/memory-ko-220.png)
+
+## 방 매니저 설정하기
+
+**방 설정 → 방 매니저 (배정·요약)**에서 Claude 또는 Codex를 선택하면 이 방의 모델을 고르거나 모델 ID를 직접 입력할 수 있습니다. 모델을 비워 두면 Claude는 Haiku를, Codex는 앱의 Codex 매니저 기본 설정을 사용합니다. **자동**은 참가자 구성에 따라 제공자를 선택합니다. 한 장 보고서의 모델은 별도로 설정합니다.
+
+**방 매니저 운영 지침**에는 이 방에서 작업을 배정하는 방식과 질문이 필요한 조건을 적습니다. 예를 들어 데이터 내보내기를 맡는 방이라면 “요청에 파일 형식이 없으면 작업을 배정하기 전에 어떤 형식으로 내보낼지 물어봐”라고 정할 수 있습니다.
+
+매니저가 질문하면 해당 요청의 배정이 보류되고, 비어 있는 채팅 입력창에 추천 답변이 초안으로 들어갑니다. 이미 쓰던 글이 있으면 **추천 답변 사용**으로 덧붙일 수 있습니다. 내용을 확인하거나 고친 뒤 **전송**을 눌러 답하세요. 운영 지침은 방마다 따로 적용됩니다.
 
 ## 작업 배정과 결과 확인
 
