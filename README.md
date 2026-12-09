@@ -4,13 +4,19 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Download the latest release](https://github.com/padamu1/Threadrove/releases/latest)** · [What changed in 2.6.0](https://github.com/padamu1/Threadrove/releases/tag/v2.6.0)
+**[Download the latest release](https://github.com/padamu1/Threadrove/releases/latest)** · [Release history](https://github.com/padamu1/Threadrove/releases)
 
 On Windows x64, choose the `setup.exe` installer or the portable ZIP. On macOS, check **About This Mac** and choose `mac-arm64.dmg` for Apple Silicon or `mac-x64.dmg` for Intel. Install and sign in to the CLI for each AI service you plan to use. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
 ![An author investigates an autosave freeze and a reviewer checks an older save file in the same room](docs/media/room-en-220.png)
 
 *All screenshots show the Threadrove 2.2.0 Windows app with example conversations and documents.*
+
+## Follow long-running work
+
+Starting with version 2.7.3, when Claude starts a background Bash command and needs its result, the room shows a progress message and marks the participant as waiting. For example, during a Git LFS pull you can see that files are downloading. The same participant receives the completion notification, checks the outcome, and reports back. Asking Claude only to start a service can finish as soon as it is ready.
+
+Claude and Codex can also schedule a follow-up when an external tool such as Unity is still starting. Stopping the room cancels the scheduled check.
 
 ## Give the room its first task
 

@@ -4,13 +4,19 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[최신 버전 다운로드](https://github.com/padamu1/Threadrove/releases/latest)** · [2.6.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v2.6.0)
+**[최신 버전 다운로드](https://github.com/padamu1/Threadrove/releases/latest)** · [버전별 변경 내역](https://github.com/padamu1/Threadrove/releases)
 
 Windows x64에서는 설치용 `setup.exe` 또는 포터블 ZIP을 받으세요. macOS에서는 **이 Mac에 관하여**에서 칩을 확인한 뒤 Apple Silicon용 `mac-arm64.dmg` 또는 Intel용 `mac-x64.dmg`를 선택하세요. 사용할 AI의 CLI를 설치하고 로그인합니다. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
 ![저장 중 화면 멈춤을 조사한 작성자와 이전 저장 파일을 확인한 검토자의 대화](docs/media/room-ko-220.png)
 
 *아래 화면을 포함해 모두 Threadrove 2.2.0 Windows 앱에서 촬영했습니다. 대화와 문서는 사용 예시입니다.*
+
+## 오래 걸리는 작업의 결과 확인하기
+
+2.7.3부터 Claude가 백그라운드 Bash 명령의 결과를 기다리면 방에 진행 보고와 **작업 대기 중** 표시가 뜹니다. 예를 들어 Git LFS 파일을 받는 동안 다운로드 진행 상황을 보고하고, 완료 알림이 오면 같은 참가자가 결과를 확인해 답합니다. 서버를 켜 달라는 요청은 기동을 확인한 시점에 마칠 수 있습니다.
+
+Unity 같은 외부 도구가 준비 중이면 Claude와 Codex 모두 재확인을 예약할 수 있습니다. 방에서 중지를 누르면 예약한 재확인도 취소됩니다.
 
 ## 첫 작업 맡기기
 
