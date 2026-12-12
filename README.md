@@ -8,15 +8,17 @@ Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client
 
 On Windows x64, choose the `setup.exe` installer or the portable ZIP. On macOS, check **About This Mac** and choose `mac-arm64.dmg` for Apple Silicon or `mac-x64.dmg` for Intel. Install and sign in to the CLI for each AI service you plan to use. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-![An author investigates an autosave freeze and a reviewer checks an older save file in the same room](docs/media/room-en-220.png)
+![An author investigates an autosave freeze and a reviewer checks an older save file in the same room](docs/media/room-en-280.png)
 
-*All screenshots show the Threadrove 2.2.0 Windows app with example conversations and documents.*
+*Screenshots show Threadrove 2.8.0 on Windows and in the local browser interface. The room, conversation, and documents are examples.*
 
 ## Open a room in your browser
 
 In the desktop app, choose **Settings → Start local web**. A browser opens on the same computer, where you can continue in an existing room with the same participants and ongoing work. Keep the desktop app running. To reopen the tab, choose **Open in browser**. To end browser access, choose **Stop local web**.
 
 Each room opens in the browser at its latest 60 messages. Use **Previous** and **Next** to move through the conversation, or **Latest** to return to the newest messages.
+
+![The local web room showing messages 5–64 of 64 and the Previous, Next, and Latest controls](docs/media/local-web-en-280.png)
 
 ## Follow long-running work
 
@@ -32,7 +34,7 @@ If you add a requirement while a participant is working, Threadrove can queue it
 2. Describe the problem and what would count as a fix. For example, “Find and fix the freeze during autosave, then check that a save from the previous version still opens.” Use `@name` to address a participant directly.
 3. For a different team, choose **Create room by chat**, describe the roles, and review the preview. In an existing room, open **Room setup** to review and apply changes. You can follow progress while the setup is being generated and retry a failed setup request with the same text.
 
-![Manual setup with the implementation and review preset selected](docs/media/create-en-220.png)
+![Manual setup with the implementation and review preset selected](docs/media/create-en-280.png)
 
 ## Add an agent to the room
 
@@ -53,7 +55,7 @@ Open **Room Store** in the room sidebar to create or edit Markdown documents. Fo
 
 Participants are instructed to pass the **absolute paths to room memory and relevant documents** when delegating to a subagent. If a subagent has findings to record, its parent assigns a separate output file. Another participant’s subagent can read that file directly. Each agent keeps its own conversation history. Read-only tasks return findings to the parent participant.
 
-![The Room Store with a regression procedure, save-format note, autosave plan, and compatibility checklist](docs/media/memory-en-220.png)
+![The Room Store with a regression procedure, save-format note, autosave plan, and compatibility checklist](docs/media/memory-en-280.png)
 
 ## Configure the room manager
 
@@ -77,7 +79,7 @@ When the manager asks, the assignment waits. A suggested reply appears in the em
 | Manage a long conversation | Use the automatic compaction setting for each AI or choose a token threshold in room settings. Manual compaction is available for active Claude sessions. |
 | Back up a room | Make a backup in room settings and choose **Restore Backup** on the home screen. Threadrove restores the conversation, attachments, participants, and room documents in a separate room with fresh AI sessions. |
 
-![Room settings showing the verification workflow, assignment manager, one-page report, and report model](docs/media/settings-en-220.png)
+![Room settings with Codex as the room manager, routing instructions for save-format changes, and Claude for one-page reports](docs/media/settings-en-280.png)
 
 ## Use the same room from a terminal
 
