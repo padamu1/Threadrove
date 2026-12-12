@@ -4,7 +4,7 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Download the latest release](https://github.com/padamu1/Threadrove/releases/latest)** · [Release history](https://github.com/padamu1/Threadrove/releases)
+**[Download the latest release](https://github.com/padamu1/Threadrove/releases/latest)** · [What’s new in 2.8.0](https://github.com/padamu1/Threadrove/releases/tag/v2.8.0) · [Release history](https://github.com/padamu1/Threadrove/releases)
 
 On Windows x64, choose the `setup.exe` installer or the portable ZIP. On macOS, check **About This Mac** and choose `mac-arm64.dmg` for Apple Silicon or `mac-x64.dmg` for Intel. Install and sign in to the CLI for each AI service you plan to use. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
@@ -12,11 +12,19 @@ On Windows x64, choose the `setup.exe` installer or the portable ZIP. On macOS, 
 
 *All screenshots show the Threadrove 2.2.0 Windows app with example conversations and documents.*
 
+## Open a room in your browser
+
+In the desktop app, choose **Settings → Start local web**. A browser opens on the same computer, where you can continue in an existing room with the same participants and ongoing work. Keep the desktop app running. To reopen the tab, choose **Open in browser**. To end browser access, choose **Stop local web**.
+
+Each room opens in the browser at its latest 60 messages. Use **Previous** and **Next** to move through the conversation, or **Latest** to return to the newest messages.
+
 ## Follow long-running work
 
 Starting with version 2.7.3, when Claude starts a background Bash command and needs its result, the room shows a progress message and marks the participant as waiting. For example, during a Git LFS pull you can see that files are downloading. The same participant receives the completion notification, checks the outcome, and reports back. Asking Claude only to start a service can finish as soon as it is ready.
 
 Claude and Codex can also schedule a follow-up when an external tool such as Unity is still starting. Stopping the room cancels the scheduled check.
+
+If you add a requirement while a participant is working, Threadrove can queue it for their next turn and include both the request and the follow-up in one report. Within a request, Threadrove can reuse a completed review when the reviewer, scope, and Git workspace are unchanged. Direct requests for another review and final integration checks still run.
 
 ## Give the room its first task
 
@@ -60,8 +68,10 @@ When the manager asks, the assignment waits. A suggested reply appears in the em
 | What you want to do | Where to find it |
 | --- | --- |
 | Distribute work | Under **Room Settings → Room manager (assignment and summaries)**, choose Automatic, Claude, or Codex. Independent assignments can run in parallel up to the room’s concurrency limit. |
+| Schedule a message | Choose a recipient and a local time in the room. Send daily, weekly on a chosen weekday, or once on a specific date. Keep the app running at the scheduled time. |
+| Share files and open links | Participants can attach files from outside the project folder. Web links in chats and reports open in your default browser. |
 | Finish a handoff | The participant who receives a one-to-one handoff can report the result directly. Configured cross-reviews, integration checks, and final checks you request still run. |
-| Read a report for one request | Under **One-page report**, choose Claude or Codex (default **Off**). You can select a separate report model. Below the final answer, an SVG and a copyable summary show what each participant contributed to that request and what remains open. Reports can compare before-and-after values or show steps that branch and rejoin. Expand **View participant reply** to read the final response in full. |
+| Read a report for one request | Under **One-page report**, choose Claude or Codex (default **Off**). You can select a separate report model. Below the final answer, an SVG and a copyable summary show what each participant contributed to that request and what remains open. Reports can compare before-and-after values or show steps that branch and rejoin. The report shows the final answer and any questions that need your input. |
 | Connect external tools | Configure MCP servers in the global settings of Claude Code or Codex CLI. ACP participants use their agent’s tool settings. Participants can use available CLIs and Computer Use directly and carry findings from the room forward when switching models. |
 | Invite a participant to another room | Save their profile in the **Participant Store** on the home screen. Linked rooms share personality updates and keep their own roles. |
 | Manage a long conversation | Use the automatic compaction setting for each AI or choose a token threshold in room settings. Manual compaction is available for active Claude sessions. |
