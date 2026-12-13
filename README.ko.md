@@ -4,13 +4,30 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[최신 버전 다운로드](https://github.com/padamu1/Threadrove/releases/latest)** · [2.8.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v2.8.0) · [버전별 변경 내역](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v2.16.0/Threadrove-2.16.0-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.16.0/Threadrove-2.16.0-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.16.0/threadrove-cli-skill-2.16.0.zip) · [2.16.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v2.16.0) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
 
-Windows x64에서는 설치용 `setup.exe` 또는 포터블 ZIP을 받으세요. macOS에서는 **이 Mac에 관하여**에서 칩을 확인한 뒤 Apple Silicon용 `mac-arm64.dmg` 또는 Intel용 `mac-x64.dmg`를 선택하세요. 사용할 AI의 CLI를 설치하고 로그인합니다. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
+이번 2.16.0 배포는 Windows x64용입니다. macOS용 설치 파일은 포함하지 않습니다. 설치하거나 포터블 ZIP을 풀고, 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
+
+### 2.16.0의 창 이동 개선
+
+창을 다른 모니터로 끌거나 크기를 조절하면 대화와 진행 상태의 자동 갱신이 잠시 멈춥니다. AI 작업은 계속되고 창을 놓으면 최신 내용이 표시됩니다. 화면과 WebView2는 기본 CPU 우선순위를 사용하고 AI 작업과 Slack 봇은 보통 이하로 실행됩니다.
 
 ![저장 중 화면 멈춤을 조사한 작성자와 이전 저장 파일을 확인한 검토자의 대화](docs/media/room-ko-280.png)
 
 *Threadrove 2.8.0의 Windows 앱과 로컬 웹 화면입니다. 방, 대화, 문서는 사용 예시입니다.*
+
+## Slack 스레드에서 작업 맡기기
+
+Windows 설치판과 포터블 ZIP에는 봇 실행 환경이 포함되어 있습니다. Python을 별도로 설치할 필요가 없습니다.
+
+1. Slack 앱에서 Socket Mode와 멘션 및 채널 메시지 이벤트를 설정하고, 앱을 워크스페이스에 설치한 뒤 사용할 채널에 초대합니다.
+2. Windows 앱에서 **설정 → Slack 연결**을 켜고 **Slack 접근 권한 및 토큰**에 앱 토큰과 봇 토큰을 입력합니다. 허용 채널, 멘션으로 요청할 사람, 스레드에서 후속 요청할 사람을 따로 선택합니다. **요청 가능한 사람은 이 PC의 작업 폴더도 지정할 수 있습니다.** 접근 권한이나 토큰을 변경했다면 저장 후 Threadrove를 다시 시작하세요.
+3. 채널에서 `@Threadrove 이 스레드에서 결정된 사항과 남은 질문을 정리해 줘.`으로 시작해 보세요. 스레드마다 전용 폴더와 **백그라운드 방**이 생깁니다. 결과와 첨부는 같은 스레드에 올라오며 채널을 읽을 수 있는 사람에게 보입니다.
+
+연결이 켜져 있으면 앱을 열 때 봇도 시작됩니다. 요청을 받으려면 앱을 켜 두세요. 권한이 있는 멤버는 같은 스레드에서 멘션 없이 후속 요청을 보낼 수 있습니다. AI가 일상 대화와 요청을 구분하므로 응답이 없다면 봇을 직접 멘션하세요.
+
+- **방 복원** — 홈에서 백그라운드 방을 삭제해도 작업 폴더와 파일은 유지됩니다. 다음 요청이 들어오면 스레드 기록으로 방을 다시 만듭니다. 이전 첨부는 이름만 복원됩니다.
+- **영상 공유** — Slack에서 멘션과 함께 영상을 첨부하거나 연결된 스레드에 올리세요. Threadrove에서는 영상 카드의 **Slack 공유**를 눌러 허용된 채널에 원본을 보낼 수 있습니다.
 
 ## 브라우저에서 방 열기
 

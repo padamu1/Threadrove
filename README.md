@@ -4,13 +4,30 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Download the latest release](https://github.com/padamu1/Threadrove/releases/latest)** · [What’s new in 2.8.0](https://github.com/padamu1/Threadrove/releases/tag/v2.8.0) · [Release history](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v2.16.0/Threadrove-2.16.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.16.0/Threadrove-2.16.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.16.0/threadrove-cli-skill-2.16.0.zip) · [What’s new in 2.16.0](https://github.com/padamu1/Threadrove/releases/tag/v2.16.0) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-On Windows x64, choose the `setup.exe` installer or the portable ZIP. On macOS, check **About This Mac** and choose `mac-arm64.dmg` for Apple Silicon or `mac-x64.dmg` for Intel. Install and sign in to the CLI for each AI service you plan to use. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
+Version 2.16.0 ships for Windows x64 only. This release has no macOS installer. Run the installer or extract the portable ZIP, then install and sign in to the CLI for each AI service you plan to use. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
+
+### Moving windows in 2.16.0
+
+While you drag a window between monitors or resize it, automatic conversation and progress updates pause. AI tasks keep running and the view catches up when you release the window. The app and WebView2 use their default CPU priorities. AI workers and the Slack bot run at below-normal priority.
 
 ![An author investigates an autosave freeze and a reviewer checks an older save file in the same room](docs/media/room-en-280.png)
 
 *Screenshots show Threadrove 2.8.0 on Windows and in the local browser interface. The room, conversation, and documents are examples.*
+
+## Work in a Slack thread
+
+The Windows installer and portable ZIP include the bot runtime. No separate Python installation is required.
+
+1. Enable Socket Mode and subscribe your Slack app to mentions and channel messages. Install it in the workspace and invite it to the channel.
+2. In the Windows app, turn on **Settings → Enable Slack** and enter your app and bot tokens under **Slack access and tokens**. Choose allowed channels, who can mention the bot, and who can request follow-up work separately. **Anyone allowed to request work can also select a working folder on this PC.** Save and restart Threadrove after changing permissions or tokens.
+3. Mention the bot in a channel, for example `@Threadrove Summarize this discussion and list open questions.` Each thread gets a dedicated folder and a room under **Background rooms**. Results and attachments appear in the same thread, visible to anyone who can read the channel.
+
+When Slack is enabled, the bot starts with Threadrove. Keep the desktop app open to receive requests. Authorized members can follow up in the thread without mentioning the bot. AI distinguishes requests from conversation. Mention the bot directly if a request goes unanswered.
+
+- **Room recovery** — Deleting a background room keeps its working folder and files. The next request recreates the room from the thread history. Only the names of earlier attachments are restored.
+- **Video sharing** — Attach a video to a Slack mention or reply in a connected thread. In Threadrove, select **Share to Slack** on a video card to send the original file to an allowed channel.
 
 ## Open a room in your browser
 
