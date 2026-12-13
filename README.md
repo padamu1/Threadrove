@@ -4,13 +4,14 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v2.16.0/Threadrove-2.16.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.16.0/Threadrove-2.16.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.16.0/threadrove-cli-skill-2.16.0.zip) · [What’s new in 2.16.0](https://github.com/padamu1/Threadrove/releases/tag/v2.16.0) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v2.17.0/Threadrove-2.17.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.17.0/Threadrove-2.17.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.17.0/threadrove-cli-skill-2.17.0.zip) · [What’s new in 2.17.0](https://github.com/padamu1/Threadrove/releases/tag/v2.17.0) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-Version 2.16.0 ships for Windows x64 only. This release has no macOS installer. Run the installer or extract the portable ZIP, then install and sign in to the CLI for each AI service you plan to use. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
+Version 2.17.0 ships for Windows x64 only. This release has no macOS installer. Run the installer or extract the portable ZIP, then install and sign in to the CLI for each AI service you plan to use. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-### Moving windows in 2.16.0
+### What’s new in 2.17.0
 
-While you drag a window between monitors or resize it, automatic conversation and progress updates pause. AI tasks keep running and the view catches up when you release the window. The app and WebView2 use their default CPU priorities. AI workers and the Slack bot run at below-normal priority.
+- Moving a window between displays with different scale settings triggers fewer redundant resizes. The conversation returns to the message you were reading or follows the latest reply.
+- Threadrove handles AI tools that keep running after finishing a reply. If a Codex completion signal is missing, Threadrove checks the current session for a final answer matching the request and turn.
 
 ![An author investigates an autosave freeze and a reviewer checks an older save file in the same room](docs/media/room-en-280.png)
 

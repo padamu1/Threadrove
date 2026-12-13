@@ -4,13 +4,14 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v2.16.0/Threadrove-2.16.0-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.16.0/Threadrove-2.16.0-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.16.0/threadrove-cli-skill-2.16.0.zip) · [2.16.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v2.16.0) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v2.17.0/Threadrove-2.17.0-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.17.0/Threadrove-2.17.0-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.17.0/threadrove-cli-skill-2.17.0.zip) · [2.17.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v2.17.0) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
 
-이번 2.16.0 배포는 Windows x64용입니다. macOS용 설치 파일은 포함하지 않습니다. 설치하거나 포터블 ZIP을 풀고, 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
+이번 2.17.0 배포는 Windows x64용입니다. macOS용 설치 파일은 포함하지 않습니다. 설치하거나 포터블 ZIP을 풀고, 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
-### 2.16.0의 창 이동 개선
+### 2.17.0의 변경 사항
 
-창을 다른 모니터로 끌거나 크기를 조절하면 대화와 진행 상태의 자동 갱신이 잠시 멈춥니다. AI 작업은 계속되고 창을 놓으면 최신 내용이 표시됩니다. 화면과 WebView2는 기본 CPU 우선순위를 사용하고 AI 작업과 Slack 봇은 보통 이하로 실행됩니다.
+- 배율이 다른 모니터 사이에서 창을 끌 때 화면 크기를 반복해서 조정하는 횟수를 줄였습니다. 창을 놓으면 읽던 메시지나 대화 맨 아래 위치로 돌아갑니다.
+- AI가 답변을 마친 뒤에도 ‘작성 중’으로 남는 문제를 개선했습니다. Codex 완료 신호가 누락되면 현재 세션에서 같은 요청과 턴의 최종 답변을 찾아 복구합니다.
 
 ![저장 중 화면 멈춤을 조사한 작성자와 이전 저장 파일을 확인한 검토자의 대화](docs/media/room-ko-280.png)
 
