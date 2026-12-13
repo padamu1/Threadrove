@@ -4,14 +4,13 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v2.18.0/Threadrove-2.18.0-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.18.0/Threadrove-2.18.0-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.18.0/threadrove-cli-skill-2.18.0.zip) · [2.18.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v2.18.0) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v2.19.0/Threadrove-2.19.0-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.19.0/Threadrove-2.19.0-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.19.0/threadrove-cli-skill-2.19.0.zip) · [2.19.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v2.19.0) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
 
-이번 2.18.0 배포는 Windows x64용입니다. macOS용 설치 파일은 포함하지 않습니다. 설치하거나 포터블 ZIP을 풀고, 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
+이번 2.19.0 배포는 Windows x64용입니다. macOS용 설치 파일은 포함하지 않습니다. 설치하거나 포터블 ZIP을 풀고, 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
-### 2.18.0의 변경 사항
+### 2.19.0의 변경 사항
 
-- 창을 드래그하는 동안에는 처음 사용하던 모니터의 배율을 유지합니다. 마우스를 놓으면 도착한 모니터의 배율을 한 번 적용합니다.
-- 다른 모니터를 거쳐 원래 화면에 창을 놓으면 배율을 바꾸지 않습니다.
+AI가 보낸 Markdown 링크에서 `#previews`처럼 폴더 이름에 `#`이 들어가면 첨부 파일을 찾지 못하던 문제를 수정했습니다. Threadrove가 전체 경로를 먼저 확인합니다.
 
 ![저장 중 화면 멈춤을 조사한 작성자와 이전 저장 파일을 확인한 검토자의 대화](docs/media/room-ko-280.png)
 

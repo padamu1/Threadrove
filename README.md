@@ -4,14 +4,13 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v2.18.0/Threadrove-2.18.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.18.0/Threadrove-2.18.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.18.0/threadrove-cli-skill-2.18.0.zip) · [What’s new in 2.18.0](https://github.com/padamu1/Threadrove/releases/tag/v2.18.0) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v2.19.0/Threadrove-2.19.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.19.0/Threadrove-2.19.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.19.0/threadrove-cli-skill-2.19.0.zip) · [What’s new in 2.19.0](https://github.com/padamu1/Threadrove/releases/tag/v2.19.0) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-Version 2.18.0 ships for Windows x64 only. This release has no macOS installer. Run the installer or extract the portable ZIP, then install and sign in to the CLI for each AI service you plan to use. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
+Version 2.19.0 ships for Windows x64 only. This release has no macOS installer. Run the installer or extract the portable ZIP, then install and sign in to the CLI for each AI service you plan to use. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-### What’s new in 2.18.0
+### What’s new in 2.19.0
 
-- Threadrove keeps the starting display scale while you drag a window. When you release it, the app applies the destination monitor’s scale once.
-- If you cross another display and drop the window back on the original screen, the scale stays the same.
+Threadrove now checks the full file path before interpreting `#` as a link fragment. This fixes missing attachments in AI replies when a Markdown link includes a folder such as `#previews`.
 
 ![An author investigates an autosave freeze and a reviewer checks an older save file in the same room](docs/media/room-en-280.png)
 
