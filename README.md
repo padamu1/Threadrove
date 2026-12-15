@@ -4,21 +4,25 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/threadrove-cli-skill-2.20.0.zip) · [What’s new in 2.20.0](https://github.com/padamu1/Threadrove/releases/tag/v2.20.0) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/threadrove-cli-skill-3.0.0.zip) · [What’s new in 3.0.0](https://github.com/padamu1/Threadrove/releases/tag/v3.0.0) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-mac-x64.zip)
+[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-### What’s new in 2.20.0
+### What’s new in 3.0.0
 
-Edit the instructions under **Settings → One-page report skill** or restore the default. The room manager’s model reads follow-ups and participant replies in order, combines repeated findings and highlights results and open questions.
+Enable **Room Settings → Ask with choices before starting** to let the manager ask one question when a decision affects the work. Choose an option, add details, or write your own answer. The default is off.
+
+Reports now read like scrolling documents. Short answers stay as text. Longer reports can include several diagrams next to the sections they explain. Customize the writing guide under **Settings → Request report skill**.
 
 ![An author investigates an autosave freeze and a reviewer checks an older save file in the same room](docs/media/room-en-280.png)
 
 *Screenshots show Threadrove 2.8.0 on Windows and in the local browser interface. The room, conversation, and documents are examples.*
 
 ## Work in a Slack thread
+
+Slack is off by default, even if credentials were saved earlier. Turn on **Settings → Enable Slack** and save. On Mac, start the standalone listener after enabling Slack. Switching it off blocks Slack requests and hides video sharing without deleting saved credentials.
 
 The Windows installer and portable ZIP include the bot runtime. No separate Python installation is required.
 
@@ -78,7 +82,7 @@ Participants are instructed to pass the **absolute paths to room memory and rele
 
 ## Configure the room manager
 
-In **Room Settings → Room manager (assignment, summaries, reports)**, select Claude or Codex to choose a model or enter a model ID for this room. Leave the model blank to use Haiku for Claude or the app’s Codex manager default. **Automatic** selects the provider based on the participants. One-page reports use the same model and Codex profile.
+In **Room Settings → Room manager (assignment, summaries, reports)**, select Claude or Codex to choose a model or enter a model ID for this room. Leave the model blank to use Haiku for Claude or the app’s Codex manager default. **Automatic** selects the provider based on the participants. Request reports use the same model and Codex profile.
 
 Use **Room manager instructions** to describe how this room assigns work and when the manager should ask a question. For example, in a data export room, enter “If the request leaves the file format open, ask which format to use before assigning the export.”
 
@@ -92,7 +96,7 @@ When the manager asks, the assignment waits. A suggested reply appears in the em
 | Schedule a message | Choose a recipient and a local time in the room. Send daily, weekly on a chosen weekday, or once on a specific date. Keep the app running at the scheduled time. |
 | Share files and open links | Participants can attach files from outside the project folder. Web links in chats and reports open in your default browser. |
 | Finish a handoff | The participant who receives a one-to-one handoff can report the result directly. Configured cross-reviews, integration checks, and final checks you request still run. |
-| Read a report for one request | Set **One-page report** to **On · Use room manager model**. A diagram and a copyable summary appear below the final answer. Reports are off by default. |
+| Read a report for one request | Set **Request report** to **On · Use room manager model**. A scrollable document appears below the final answer, with diagrams where useful. Reports are off by default. |
 | Connect external tools | Configure MCP servers in the global settings of Claude Code or Codex CLI. ACP participants use their agent’s tool settings. Participants can use available CLIs and Computer Use directly and carry findings from the room forward when switching models. |
 | Invite a participant to another room | Save their profile in the **Participant Store** on the home screen. Linked rooms share personality updates and keep their own roles. |
 | Manage a long conversation | Use the automatic compaction setting for each AI or choose a token threshold in room settings. Manual compaction is available for active Claude sessions. |

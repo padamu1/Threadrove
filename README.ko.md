@@ -4,15 +4,17 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/threadrove-cli-skill-2.20.0.zip) · [2.20.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v2.20.0) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/threadrove-cli-skill-3.0.0.zip) · [3.0.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.0.0) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
 
-[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-mac-x64.zip)
+[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-mac-x64.zip)
 
 Windows에서는 설치 파일이나 포터블 ZIP을, Mac에서는 칩에 맞는 DMG 또는 ZIP을 사용하세요. Mac 앱은 임시 서명되어 있으며 Apple 공증을 받지 않았습니다. 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
-### 2.20.0의 변경 사항
+### 3.0.0의 변경 사항
 
-**설정 → 한 장 보고서 스킬**에서 작성 지침을 편집하거나 기본값으로 복원할 수 있습니다. 방 매니저와 같은 모델이 요청별로 후속 수정과 참가자 답변을 시간순으로 읽고, 중복된 내용을 합쳐 결과와 남은 질문을 정리합니다.
+**방 설정 → 작업 전 선택지로 확인**을 켜면 작업 방향이 달라지는 결정이 필요할 때 매니저가 먼저 묻습니다. 선택지를 고르거나 조건을 덧붙이거나 직접 답할 수 있습니다. 기본값은 꺼짐입니다.
+
+보고서는 결론부터 읽고 아래로 스크롤하는 문서로 바뀌었습니다. 짧은 답은 텍스트로 끝나고, 긴 보고서는 필요한 곳마다 그림을 넣을 수 있습니다. **설정 → 요청별 보고서 스킬**에서 작성 지침을 바꿀 수 있습니다.
 
 ![저장 중 화면 멈춤을 조사한 작성자와 이전 저장 파일을 확인한 검토자의 대화](docs/media/room-ko-280.png)
 
@@ -20,10 +22,12 @@ Windows에서는 설치 파일이나 포터블 ZIP을, Mac에서는 칩에 맞�
 
 ## Slack 스레드에서 작업 맡기기
 
+기존 연결 정보가 있어도 Slack은 기본적으로 꺼져 있습니다. **설정 → Slack 사용**을 켜고 저장하세요. Mac에서는 저장 후 별도 리스너를 실행하세요. 끄면 기존 연결 정보를 보존하고 Slack 요청을 차단하며 영상 공유 버튼을 숨깁니다.
+
 Windows 설치판과 포터블 ZIP에는 봇 실행 환경이 포함되어 있습니다. Python을 별도로 설치할 필요가 없습니다.
 
 1. Slack 앱에서 Socket Mode와 멘션 및 채널 메시지 이벤트를 설정하고, 앱을 워크스페이스에 설치한 뒤 사용할 채널에 초대합니다.
-2. Windows 앱에서 **설정 → Slack 연결**을 켜고 **Slack 접근 권한 및 토큰**에 앱 토큰과 봇 토큰을 입력합니다. 허용 채널, 멘션으로 요청할 사람, 스레드에서 후속 요청할 사람을 따로 선택합니다. **요청 가능한 사람은 이 PC의 작업 폴더도 지정할 수 있습니다.** 접근 권한이나 토큰을 변경했다면 저장 후 Threadrove를 다시 시작하세요.
+2. Windows 앱에서 **설정 → Slack 사용**을 켜고 **Slack 접근 권한 및 토큰**에 앱 토큰과 봇 토큰을 입력합니다. 허용 채널, 멘션으로 요청할 사람, 스레드에서 후속 요청할 사람을 따로 선택합니다. **요청 가능한 사람은 이 PC의 작업 폴더도 지정할 수 있습니다.** 접근 권한이나 토큰을 변경했다면 저장 후 Threadrove를 다시 시작하세요.
 3. 채널에서 `@Threadrove 이 스레드에서 결정된 사항과 남은 질문을 정리해 줘.`으로 시작해 보세요. 스레드마다 전용 폴더와 **백그라운드 방**이 생깁니다. 결과와 첨부는 같은 스레드에 올라오며 채널을 읽을 수 있는 사람에게 보입니다.
 
 연결이 켜져 있으면 앱을 열 때 봇도 시작됩니다. 요청을 받으려면 앱을 켜 두세요. 권한이 있는 멤버는 같은 스레드에서 멘션 없이 후속 요청을 보낼 수 있습니다. AI가 일상 대화와 요청을 구분하므로 응답이 없다면 봇을 직접 멘션하세요.
@@ -45,7 +49,7 @@ Windows 설치판과 포터블 ZIP에는 봇 실행 환경이 포함되어 있�
 
 Unity 같은 외부 도구가 준비 중이면 Claude와 Codex 모두 재확인을 예약할 수 있습니다. 방에서 중지를 누르면 예약한 재확인도 취소됩니다.
 
-작업 중에 조건을 추가하면 같은 참가자가 현재 차례를 마친 뒤 이어서 처리하고, 원래 요청과 함께 한 장의 보고서에 정리할 수 있습니다. 같은 요청에서 검토자와 검토 범위, Git 작업 상태가 모두 같으면 완료된 검토 결과를 재사용합니다. 사용자가 직접 요청한 재검토와 최종 통합 검증은 그대로 진행합니다.
+작업 중에 조건을 추가하면 같은 참가자가 현재 차례를 마친 뒤 이어서 처리하고, 원래 요청과 함께 같은 보고서에 정리할 수 있습니다. 같은 요청에서 검토자와 검토 범위, Git 작업 상태가 모두 같으면 완료된 검토 결과를 재사용합니다. 사용자가 직접 요청한 재검토와 최종 통합 검증은 그대로 진행합니다.
 
 ## 첫 작업 맡기기
 
@@ -78,7 +82,7 @@ Unity 같은 외부 도구가 준비 중이면 Claude와 Codex 모두 재확인�
 
 ## 방 매니저 설정하기
 
-**방 설정 → 방 매니저 (배정·요약·보고서)**에서 Claude 또는 Codex를 선택하면 이 방의 모델을 고르거나 모델 ID를 직접 입력할 수 있습니다. 모델을 비워 두면 Claude는 Haiku를, Codex는 앱의 Codex 매니저 기본 설정을 사용합니다. **자동**은 참가자 구성에 따라 제공자를 선택합니다. 한 장 보고서도 같은 모델과 Codex 프로필을 사용합니다.
+**방 설정 → 방 매니저 (배정·요약·보고서)**에서 Claude 또는 Codex를 선택하면 이 방의 모델을 고르거나 모델 ID를 직접 입력할 수 있습니다. 모델을 비워 두면 Claude는 Haiku를, Codex는 앱의 Codex 매니저 기본 설정을 사용합니다. **자동**은 참가자 구성에 따라 제공자를 선택합니다. 요청별 보고서도 같은 모델과 Codex 프로필을 사용합니다.
 
 **방 매니저 운영 지침**에는 이 방에서 작업을 배정하는 방식과 질문이 필요한 조건을 적습니다. 예를 들어 데이터 내보내기를 맡는 방이라면 “요청에 파일 형식이 없으면 작업을 배정하기 전에 어떤 형식으로 내보낼지 물어봐”라고 정할 수 있습니다.
 
@@ -92,7 +96,7 @@ Unity 같은 외부 도구가 준비 중이면 Claude와 Codex 모두 재확인�
 | 메시지 예약하기 | 방에서 받을 참가자와 현지 시각을 정해 매일, 매주 선택한 요일 또는 지정한 날짜에 한 번 보낼 수 있습니다. 예약 시각에는 앱이 실행 중이어야 합니다. |
 | 파일 공유와 링크 열기 | 참가자는 프로젝트 폴더 밖의 파일도 첨부할 수 있습니다. 채팅과 보고서의 웹 링크를 누르면 기본 브라우저에서 열립니다. |
 | 인계한 작업 마치기 | 한 참가자에게 작업을 인계하면 받은 참가자가 결과를 직접 보고합니다. 방에 설정한 교차 검토, 여러 담당자의 결과를 합치는 통합 검증, 사용자가 요청한 최종 확인은 계속 진행합니다. |
-| 요청별 보고서 읽기 | **한 장 보고서 → 켬 · 방 매니저 모델 사용**을 선택하세요. 최종 답변 아래에 그림과 복사 가능한 요약이 표시됩니다. 기본값은 **끔**입니다. |
+| 요청별 보고서 읽기 | **요청별 보고서 → 켬 · 방 매니저 모델 사용**을 선택하세요. 최종 답변 아래에 필요한 그림을 곁들인 문서가 표시됩니다. 기본값은 **끔**입니다. |
 | 외부 도구 연결하기 | MCP 서버는 Claude Code 또는 Codex CLI의 전역 설정에서 관리합니다. ACP 참가자는 해당 에이전트의 도구 설정을 사용합니다. 참가자는 사용 가능한 CLI와 Computer Use를 직접 활용하고, 모델을 바꿀 때도 방에서 이미 확인한 작업 내용을 이어받습니다. |
 | 같은 팀원 다시 쓰기 | 홈의 **참여자 스토어**에 프로필을 저장하고 다른 방에 초대합니다. 성격은 연결된 방에서 공유하고 역할은 방별로 지정합니다. |
 | 긴 대화 관리하기 | 방 설정의 **대화 압축**에서 AI 기본값을 쓰거나 토큰 기준을 고릅니다. **지금 압축**은 활성 Claude 세션에 적용됩니다. |
