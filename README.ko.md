@@ -4,13 +4,15 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v2.19.0/Threadrove-2.19.0-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.19.0/Threadrove-2.19.0-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.19.0/threadrove-cli-skill-2.19.0.zip) · [2.19.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v2.19.0) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/threadrove-cli-skill-2.20.0.zip) · [2.20.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v2.20.0) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
 
-이번 2.19.0 배포는 Windows x64용입니다. macOS용 설치 파일은 포함하지 않습니다. 설치하거나 포터블 ZIP을 풀고, 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
+[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v2.20.0/Threadrove-2.20.0-mac-x64.zip)
 
-### 2.19.0의 변경 사항
+Windows에서는 설치 파일이나 포터블 ZIP을, Mac에서는 칩에 맞는 DMG 또는 ZIP을 사용하세요. Mac 앱은 임시 서명되어 있으며 Apple 공증을 받지 않았습니다. 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
-AI가 보낸 Markdown 링크에서 `#previews`처럼 폴더 이름에 `#`이 들어가면 첨부 파일을 찾지 못하던 문제를 수정했습니다. Threadrove가 전체 경로를 먼저 확인합니다.
+### 2.20.0의 변경 사항
+
+**설정 → 한 장 보고서 스킬**에서 작성 지침을 편집하거나 기본값으로 복원할 수 있습니다. 방 매니저와 같은 모델이 요청별로 후속 수정과 참가자 답변을 시간순으로 읽고, 중복된 내용을 합쳐 결과와 남은 질문을 정리합니다.
 
 ![저장 중 화면 멈춤을 조사한 작성자와 이전 저장 파일을 확인한 검토자의 대화](docs/media/room-ko-280.png)
 
@@ -76,7 +78,7 @@ Unity 같은 외부 도구가 준비 중이면 Claude와 Codex 모두 재확인�
 
 ## 방 매니저 설정하기
 
-**방 설정 → 방 매니저 (배정·요약)**에서 Claude 또는 Codex를 선택하면 이 방의 모델을 고르거나 모델 ID를 직접 입력할 수 있습니다. 모델을 비워 두면 Claude는 Haiku를, Codex는 앱의 Codex 매니저 기본 설정을 사용합니다. **자동**은 참가자 구성에 따라 제공자를 선택합니다. 한 장 보고서의 모델은 별도로 설정합니다.
+**방 설정 → 방 매니저 (배정·요약·보고서)**에서 Claude 또는 Codex를 선택하면 이 방의 모델을 고르거나 모델 ID를 직접 입력할 수 있습니다. 모델을 비워 두면 Claude는 Haiku를, Codex는 앱의 Codex 매니저 기본 설정을 사용합니다. **자동**은 참가자 구성에 따라 제공자를 선택합니다. 한 장 보고서도 같은 모델과 Codex 프로필을 사용합니다.
 
 **방 매니저 운영 지침**에는 이 방에서 작업을 배정하는 방식과 질문이 필요한 조건을 적습니다. 예를 들어 데이터 내보내기를 맡는 방이라면 “요청에 파일 형식이 없으면 작업을 배정하기 전에 어떤 형식으로 내보낼지 물어봐”라고 정할 수 있습니다.
 
@@ -86,17 +88,15 @@ Unity 같은 외부 도구가 준비 중이면 Claude와 Codex 모두 재확인�
 
 | 하고 싶은 일 | 설정 또는 동작 |
 | --- | --- |
-| 작업을 나눠 맡기기 | **방 설정 → 방 매니저 (배정·요약)**에서 자동, Claude, Codex 중 선택합니다. 독립적인 작업은 방의 동시 실행 한도 안에서 나눠 진행할 수 있습니다. |
+| 작업을 나눠 맡기기 | **방 설정 → 방 매니저 (배정·요약·보고서)**에서 자동, Claude, Codex 중 선택합니다. 독립적인 작업은 방의 동시 실행 한도 안에서 나눠 진행할 수 있습니다. |
 | 메시지 예약하기 | 방에서 받을 참가자와 현지 시각을 정해 매일, 매주 선택한 요일 또는 지정한 날짜에 한 번 보낼 수 있습니다. 예약 시각에는 앱이 실행 중이어야 합니다. |
 | 파일 공유와 링크 열기 | 참가자는 프로젝트 폴더 밖의 파일도 첨부할 수 있습니다. 채팅과 보고서의 웹 링크를 누르면 기본 브라우저에서 열립니다. |
 | 인계한 작업 마치기 | 한 참가자에게 작업을 인계하면 받은 참가자가 결과를 직접 보고합니다. 방에 설정한 교차 검토, 여러 담당자의 결과를 합치는 통합 검증, 사용자가 요청한 최종 확인은 계속 진행합니다. |
-| 요청별 보고서 읽기 | **한 장 보고서**에서 Claude 또는 Codex를 선택합니다. 기본값은 **끔**이며 보고서 모델은 별도로 고를 수 있습니다. 최종 답변 아래의 SVG와 복사 가능한 요약에서 해당 요청의 참가자별 결과와 남은 일을 확인하세요. 보고서는 변경 전후를 비교표로, 갈라졌다 합쳐지는 절차를 흐름도로 보여줄 수 있습니다. 보고서에서 최종 답변과 사용자가 답해야 할 질문을 바로 확인할 수 있습니다. |
+| 요청별 보고서 읽기 | **한 장 보고서 → 켬 · 방 매니저 모델 사용**을 선택하세요. 최종 답변 아래에 그림과 복사 가능한 요약이 표시됩니다. 기본값은 **끔**입니다. |
 | 외부 도구 연결하기 | MCP 서버는 Claude Code 또는 Codex CLI의 전역 설정에서 관리합니다. ACP 참가자는 해당 에이전트의 도구 설정을 사용합니다. 참가자는 사용 가능한 CLI와 Computer Use를 직접 활용하고, 모델을 바꿀 때도 방에서 이미 확인한 작업 내용을 이어받습니다. |
 | 같은 팀원 다시 쓰기 | 홈의 **참여자 스토어**에 프로필을 저장하고 다른 방에 초대합니다. 성격은 연결된 방에서 공유하고 역할은 방별로 지정합니다. |
 | 긴 대화 관리하기 | 방 설정의 **대화 압축**에서 AI 기본값을 쓰거나 토큰 기준을 고릅니다. **지금 압축**은 활성 Claude 세션에 적용됩니다. |
 | 방 보관하기 | 방 설정에서 백업하고 홈의 **불러오기**로 별도 방에 복원합니다. 대화·첨부·참가자 설정·방 문서는 복원되고, AI 세션은 새로 시작합니다. |
-
-![Codex 방 매니저의 저장 형식 변경 배정 지침과 Claude 한 장 보고서 설정](docs/media/settings-ko-280.png)
 
 ## 터미널에서 같은 방 사용하기
 
