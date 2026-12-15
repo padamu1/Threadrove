@@ -4,15 +4,15 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/threadrove-cli-skill-3.0.0.zip) · [What’s new in 3.0.0](https://github.com/padamu1/Threadrove/releases/tag/v3.0.0) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.0.1/Threadrove-3.0.1-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.1/Threadrove-3.0.1-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.1/threadrove-cli-skill-3.0.1.zip) · [What’s new in 3.0.1](https://github.com/padamu1/Threadrove/releases/tag/v3.0.1) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.0/Threadrove-3.0.0-mac-x64.zip)
+[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.0.1/Threadrove-3.0.1-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.1/Threadrove-3.0.1-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.0.1/Threadrove-3.0.1-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.1/Threadrove-3.0.1-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-### What’s new in 3.0.0
+### What’s new in 3.0.1
 
-Enable **Room Settings → Ask with choices before starting** to let the manager ask one question when a decision affects the work. Choose an option, add details, or write your own answer. The default is off.
+Mac builds now include the Slack listener, Python and the Slack SDK. Enable Slack and save your credentials once. The listener starts with Threadrove and stops when you quit or disable Slack.
 
 Reports now read like scrolling documents. Short answers stay as text. Longer reports can include several diagrams next to the sections they explain. Customize the writing guide under **Settings → Request report skill**.
 
@@ -22,12 +22,12 @@ Reports now read like scrolling documents. Short answers stay as text. Longer re
 
 ## Work in a Slack thread
 
-Slack is off by default, even if credentials were saved earlier. Turn on **Settings → Enable Slack** and save. On Mac, start the standalone listener after enabling Slack. Switching it off blocks Slack requests and hides video sharing without deleting saved credentials.
+Slack is off by default. If you previously used a standalone listener, stop it before configuring the built-in listener. Turning Slack off blocks new requests and hides video sharing without deleting saved settings.
 
-The Windows installer and portable ZIP include the bot runtime. No separate Python installation is required.
+Threadrove stores connection settings in macOS Keychain on Mac and protects them with DPAPI on Windows. Neither platform requires a separate Python installation.
 
 1. Enable Socket Mode and subscribe your Slack app to mentions and channel messages. Install it in the workspace and invite it to the channel.
-2. In the Windows app, turn on **Settings → Enable Slack** and enter your app and bot tokens under **Slack access and tokens**. Choose allowed channels, who can mention the bot, and who can request follow-up work separately. **Anyone allowed to request work can also select a working folder on this PC.** Save and restart Threadrove after changing permissions or tokens.
+2. In Threadrove, turn on **Settings → Enable Slack** and enter your app and bot tokens under **Slack access and tokens**. Choose allowed channels, who can mention the bot, and who can request follow-up work separately. **Anyone allowed to request work can also select a working folder on this PC.** Save and restart Threadrove after changing permissions or tokens.
 3. Mention the bot in a channel, for example `@Threadrove Summarize this discussion and list open questions.` Each thread gets a dedicated folder and a room under **Background rooms**. Results and attachments appear in the same thread, visible to anyone who can read the channel.
 
 When Slack is enabled, the bot starts with Threadrove. Keep the desktop app open to receive requests. Authorized members can follow up in the thread without mentioning the bot. AI distinguishes requests from conversation. Mention the bot directly if a request goes unanswered.
