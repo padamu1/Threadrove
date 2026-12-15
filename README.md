@@ -4,15 +4,15 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.0.2/Threadrove-3.0.2-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.2/Threadrove-3.0.2-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.2/threadrove-cli-skill-3.0.2.zip) · [What’s new in 3.0.2](https://github.com/padamu1/Threadrove/releases/tag/v3.0.2) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.1.0/Threadrove-3.1.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.1.0/Threadrove-3.1.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.1.0/threadrove-cli-skill-3.1.0.zip) · [What’s new in 3.1.0](https://github.com/padamu1/Threadrove/releases/tag/v3.1.0) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.0.2/Threadrove-3.0.2-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.2/Threadrove-3.0.2-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.0.2/Threadrove-3.0.2-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.0.2/Threadrove-3.0.2-mac-x64.zip)
+[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.1.0/Threadrove-3.1.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.1.0/Threadrove-3.1.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.1.0/Threadrove-3.1.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.1.0/Threadrove-3.1.0-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-### What’s new in 3.0.2
+### What’s new in 3.1.0
 
-Request reports now appear in a separate message from the room manager below the participant’s reply. Animated dots next to **Preparing report** show where the finished report will appear. Token usage stays with the participant’s reply.
+Room managers can draw spatial diagrams to explain aspect ratios, clipping and motion. For example, a report can compare two screens at the same height and mark a scroll position outside its allowed range. Your custom report skill stays in place.
 
 Reports now read like scrolling documents. Short answers stay as text. Longer reports can include several diagrams next to the sections they explain. Customize the writing guide under **Settings → Request report skill**.
 
