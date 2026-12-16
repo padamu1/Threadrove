@@ -4,19 +4,23 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.3.0/Threadrove-3.3.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.0/Threadrove-3.3.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.0/threadrove-cli-skill-3.3.0.zip) · [What’s new in 3.3.0](https://github.com/padamu1/Threadrove/releases/tag/v3.3.0) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/threadrove-cli-skill-3.3.1.zip) · [What’s new in 3.3.1](https://github.com/padamu1/Threadrove/releases/tag/v3.3.1) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.3.0/Threadrove-3.3.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.0/Threadrove-3.3.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.3.0/Threadrove-3.3.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.0/Threadrove-3.3.0-mac-x64.zip)
+[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-### What’s new in 3.3.0
+### What’s new in 3.3.1
+
+Rooms load the latest 60 messages first and fetch older messages as you scroll. Threadrove shares room data between participants, releases idle caches and queues new work when memory runs low. Existing conversations and sessions are preserved.
+
+Windows builds include a read-only diagnostic tool. Run `windows-crash-summary.cmd` manually to see recent system events and available stop codes.
+
+### Earlier improvements
 
 Sign in once in the desktop room’s dedicated Chromium browser. Share the tab with one participant at a time, watch the live preview, and approve each action. The browser starts on demand and keeps a separate profile per room. First-time setup requires Node.js 20+ and npm. Stop sharing before entering passwords or verification codes.
 
 Threadrove limits oversized session events and saves a recovery copy alongside each room. On startup it can restore a missing or damaged file from a valid copy with the same room ID.
-
-### Earlier improvements
 
 Attach documents to a conversation and refer to them in follow-ups. Threadrove indexes room notes, checks the files behind earlier findings, and flags missing build or test evidence in chat and reports. A passing test from before the last edit no longer counts as verification of that edit.
 

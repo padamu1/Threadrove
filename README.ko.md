@@ -4,19 +4,23 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.3.0/Threadrove-3.3.0-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.0/Threadrove-3.3.0-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.0/threadrove-cli-skill-3.3.0.zip) · [3.3.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.3.0) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/threadrove-cli-skill-3.3.1.zip) · [3.3.1 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.3.1) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
 
-[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.3.0/Threadrove-3.3.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.0/Threadrove-3.3.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.3.0/Threadrove-3.3.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.0/Threadrove-3.3.0-mac-x64.zip)
+[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-x64.zip)
 
 Windows에서는 설치 파일이나 포터블 ZIP을, Mac에서는 칩에 맞는 DMG 또는 ZIP을 사용하세요. Mac 앱은 임시 서명되어 있으며 Apple 공증을 받지 않았습니다. 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
-### 3.3.0의 변경 사항
+### 3.3.1의 변경 사항
+
+최근 대화 60개부터 표시하고 이전 대화는 스크롤할 때 불러옵니다. 참가자가 방 데이터를 공유하고 사용하지 않는 캐시를 비웁니다. 메모리가 부족하면 새 작업은 대기하며, 기존 대화와 세션은 유지됩니다.
+
+Windows에서는 설치 폴더의 `windows-crash-summary.cmd`를 직접 실행해 최근 시스템 이벤트와 중지 코드를 확인할 수 있습니다.
+
+### 이전 개선 사항
 
 데스크톱 방에서 전용 Chromium에 로그인하고 참가자에게 한 명씩 탭을 공유하세요. 작업을 실시간으로 보고 각 동작을 승인할 수 있습니다. 브라우저는 필요할 때만 실행되고 방마다 프로필을 따로 유지합니다. 최초 설치에는 Node.js 20 이상과 npm이 필요합니다. 비밀번호나 인증 코드는 공유를 끄고 입력하세요.
 
 지나치게 큰 세션 이벤트를 제한하고 방을 저장할 때 복구 사본도 만듭니다. 시작할 때 방 파일이 없거나 손상된 경우 방 ID가 같은 유효한 사본으로 복구할 수 있습니다.
-
-### 이전 개선 사항
 
 채팅에 문서를 첨부하고 후속 요청에서도 같은 파일을 참조할 수 있습니다. Threadrove가 방 문서를 색인하고 이전 조사에 쓰인 파일의 변경 여부를 확인합니다. 테스트 통과 후 파일을 다시 수정했다면 채팅과 보고서에 최종 수정 이후의 검증이 필요하다고 표시합니다.
 
