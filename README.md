@@ -4,11 +4,17 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/threadrove-cli-skill-3.3.1.zip) · [What’s new in 3.3.1](https://github.com/padamu1/Threadrove/releases/tag/v3.3.1) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.4.0/Threadrove-3.4.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.4.0/Threadrove-3.4.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.4.0/threadrove-cli-skill-3.4.0.zip) · [What’s new in 3.4.0](https://github.com/padamu1/Threadrove/releases/tag/v3.4.0) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-x64.zip)
+**macOS 3.3.1** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.3.1/Threadrove-3.3.1-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
+
+### Changes in Windows 3.4.0
+
+Assign a folder and permission mode to each Slack channel while keeping threads separate. Deleting a room removes its new temporary workspace. Folders you select are preserved.
+
+Open Art director in room settings to manage design guidance and compare two proposals. Rooms using the same project folder on this computer can share selected images and feedback.
 
 ### What’s new in 3.3.1
 
