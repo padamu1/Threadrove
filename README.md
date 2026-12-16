@@ -4,15 +4,17 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.1.1/Threadrove-3.1.1-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.1.1/Threadrove-3.1.1-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.1.1/threadrove-cli-skill-3.1.1.zip) · [What’s new in 3.1.1](https://github.com/padamu1/Threadrove/releases/tag/v3.1.1) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.2.0/Threadrove-3.2.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.2.0/Threadrove-3.2.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.2.0/threadrove-cli-skill-3.2.0.zip) · [What’s new in 3.2.0](https://github.com/padamu1/Threadrove/releases/tag/v3.2.0) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.1.1/Threadrove-3.1.1-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.1.1/Threadrove-3.1.1-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.1.1/Threadrove-3.1.1-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.1.1/Threadrove-3.1.1-mac-x64.zip)
+[Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.2.0/Threadrove-3.2.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.2.0/Threadrove-3.2.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.2.0/Threadrove-3.2.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.2.0/Threadrove-3.2.0-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-### What’s new in 3.1.1
+### What’s new in 3.2.0
 
-Select **Download report** to save a completed report and its diagrams as one offline HTML file. This works with older reports and in the local web interface. Long conclusions and next steps wrap automatically, and Threadrove can repair common diagram and note errors without another AI call.
+Attach documents to a conversation and refer to them in follow-ups. Threadrove indexes room notes, checks the files behind earlier findings, and flags missing build or test evidence in chat and reports. A passing test from before the last edit no longer counts as verification of that edit.
+
+Independent reviewers can check changed files without seeing the author's conclusion in their review summary. Repeated identical build or test failures now trigger a warning and can stop automatic rechecks.
 
 Reports now read like scrolling documents. Short answers stay as text. Longer reports can include several diagrams next to the sections they explain. Customize the writing guide under **Settings → Request report skill**.
 
