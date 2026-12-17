@@ -1,8 +1,8 @@
-**Windows x64 · 3.4.0** · [macOS · 3.3.1](https://github.com/padamu1/Threadrove/releases/tag/v3.3.1)
+**Threadrove 3.4.0 · macOS (Apple Silicon / Intel) · Windows x64**
 
-이번 버전은 Windows 설치 파일, 포터블 ZIP, CLI 스킬을 제공합니다. Mac 사용자는 위 3.3.1 링크에서 내려받으세요.
+Mac에서는 칩에 맞는 DMG 또는 ZIP을 선택하세요. Mac 앱은 임시 서명되어 있으며 Apple 공증은 받지 않았습니다. Windows 설치 파일, 포터블 ZIP과 CLI 스킬도 함께 제공합니다.
 
-This release includes the Windows installer, portable ZIP and CLI skill. For macOS, use the 3.3.1 release linked above.
+Choose the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. The Windows installer, portable ZIP and CLI skill are also available.
 
 ## Slack 채널별 작업공간과 아트 디렉터
 
@@ -18,4 +18,4 @@ This release includes the Windows installer, portable ZIP and CLI skill. For mac
 - Open Art director in room settings to edit the design guide and choose when to compare designs. Rooms using the same project folder on this computer share selected images and feedback by default. You can switch to separate room history.
 - Compare two proposals and resume with the original participant. In Slack, the requester can reply in the same thread with a choice and feedback, such as `B make it brighter`.
 
-[SHA-256 checksums](https://github.com/padamu1/Threadrove/blob/v3.4.0/releases/v3.4.0/SHA256SUMS)
+[SHA-256 checksums](https://github.com/padamu1/Threadrove/blob/main/releases/v3.4.0/SHA256SUMS)
