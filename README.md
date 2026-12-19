@@ -4,29 +4,32 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.4.1/Threadrove-3.4.1-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.4.1/Threadrove-3.4.1-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.4.1/threadrove-cli-skill-3.4.1.zip) · [What’s new in 3.4.1](https://github.com/padamu1/Threadrove/releases/tag/v3.4.1) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.8.0/Threadrove-3.8.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.0/Threadrove-3.8.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.0/threadrove-cli-skill-3.8.0.zip) · [What’s new in 3.8.0](https://github.com/padamu1/Threadrove/releases/tag/v3.8.0) · [SHA-256](releases/v3.8.0/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.4.1** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.4.1/Threadrove-3.4.1-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.4.1/Threadrove-3.4.1-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.4.1/Threadrove-3.4.1-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.4.1/Threadrove-3.4.1-mac-x64.zip)
+**macOS 3.8.0** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.0/Threadrove-3.8.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.0/Threadrove-3.8.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.0/Threadrove-3.8.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.0/Threadrove-3.8.0-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-### Changes in 3.4.1
+## What’s new in 3.8.0
 
-Long conversations now use locally selected excerpts for reports. If the manager cannot generate a report after a shorter retry, Threadrove shows participant replies and verification results so the outcome remains visible.
+**Keep the conversation open while you manage the room.** Switch between participants, room settings and storage in the sidebar. Change a model or effort level on a participant’s card. In **Storage**, search for a name or path such as `memory/save-format.md`. Drag the divider to resize the sidebar or double-click it to reset the width.
 
-### Changes in 3.4.0
+**Give each reviewer a specific check.** Art validation, design review and code validation run in separate sessions. Set shared instructions for the manager and validators, then add instructions for each role. For a new save screen, ask the design reviewer to check whether the status is legible and the code validator to open an older save. You can also require a choice between two concepts before new graphics work begins.
 
-Assign a folder and permission mode to each Slack channel while keeping threads separate. Deleting a room removes its new temporary workspace. Folders you select are preserved.
+**Reuse a team.** In **Manual setup**, choose profiles from the **Participant Store** or restore a backup into a new room. Profiles can include a default role, standing instructions and assignment keywords.
 
-Open Art director in room settings to manage design guidance and compare two proposals. Rooms using the same project folder on this computer can share selected images and feedback.
+On macOS, pasting images from websites and other apps is more reliable. On Windows, Threadrove asks for confirmation before running supported `.cmd` links inside the project.
 
-### What’s new in 3.3.1
+### Set limits for work and review
 
-Rooms load the latest 60 messages first and fetch older messages as you scroll. Threadrove shares room data between participants, releases idle caches and queues new work when memory runs low. Existing conversations and sessions are preserved.
+- **Room Settings → Review** lets you set the number of review rounds or choose **Until all pass**. Code reviewers record evidence for each requirement and recheck previously passed items after a fix.
+- **Room Settings → General → Unlimited turns** lets participants continue until the work finishes or you stop it. Review limits still apply. Usage and costs may increase.
 
-Windows builds include a read-only diagnostic tool. Run `windows-crash-summary.cmd` manually to see recent system events and available stop codes.
+### Route external requests to a project
 
-### Earlier improvements
+Register a project room, Git repository, local base branch and scope in Settings. When an integration signals activity through the CLI, Threadrove queues follow-ups by thread. If the project is unclear, choose one or skip the request. Automatic jobs commit locally in a separate Git worktree. Review the changes before pushing or merging.
+
+## Working with documents, browsers and reports
 
 Sign in once in the desktop room’s dedicated Chromium browser. Share the tab with one participant at a time, watch the live preview, and approve each action. The browser starts on demand and keeps a separate profile per room. First-time setup requires Node.js 20+ and npm. Stop sharing before entering passwords or verification codes.
 
@@ -50,11 +53,11 @@ Threadrove stores connection settings in macOS Keychain on Mac and protects them
 
 1. Enable Socket Mode and subscribe your Slack app to mentions and channel messages. Install it in the workspace and invite it to the channel.
 2. In Threadrove, turn on **Settings → Enable Slack** and enter your app and bot tokens under **Slack access and tokens**. Choose allowed channels, who can mention the bot, and who can request follow-up work separately. **Anyone allowed to request work can also select a working folder on this PC.** Save and restart Threadrove after changing permissions or tokens.
-3. Mention the bot in a channel, for example `@Threadrove Summarize this discussion and list open questions.` Each thread gets a dedicated folder and a room under **Background rooms**. Results and attachments appear in the same thread, visible to anyone who can read the channel.
+3. Mention the bot in a channel, for example `@Threadrove Summarize this discussion and list open questions.` You can set a working folder and permissions per channel. Each thread gets its own room under **Background rooms**. Results and attachments appear in the same thread, visible to anyone who can read the channel.
 
 When Slack is enabled, the bot starts with Threadrove. Keep the desktop app open to receive requests. Authorized members can follow up in the thread without mentioning the bot. AI distinguishes requests from conversation. Mention the bot directly if a request goes unanswered.
 
-- **Room recovery** — Deleting a background room keeps its working folder and files. The next request recreates the room from the thread history. Only the names of earlier attachments are restored.
+- **Room recovery** — Deleting a room preserves folders you selected. It also removes new temporary folders created automatically for unregistered channels. The next request recreates the room from the thread history. Only the names of earlier attachments are restored.
 - **Video sharing** — Attach a video to a Slack mention or reply in a connected thread. In Threadrove, select **Share to Slack** on a video card to send the original file to an allowed channel.
 
 ## Open a room in your browser
@@ -89,7 +92,7 @@ If you add a requirement while a participant is working, Threadrove can queue it
 
 ## Share notes with participants and subagents
 
-Open **Room Store** in the room sidebar to create or edit Markdown documents. For example, an author can record the reproduction steps in `memory/save-format.md`. The reviewer can open that file to see which save to test.
+Open **Storage** in the room sidebar to create or edit Markdown documents. For example, an author can record the reproduction steps in `memory/save-format.md`. The reviewer can open that file to see which save to test.
 
 | Folder | What to keep there |
 | --- | --- |
@@ -104,7 +107,7 @@ Participants are instructed to pass the **absolute paths to room memory and rele
 
 ## Configure the room manager
 
-In **Room Settings → Room manager (assignment, summaries, reports)**, select Claude or Codex to choose a model or enter a model ID for this room. Leave the model blank to use Haiku for Claude or the app’s Codex manager default. **Automatic** selects the provider based on the participants. Request reports use the same model and Codex profile.
+In **Room Settings → Manager**, select Claude or Codex to choose a model or enter a model ID for this room. Leave the model blank to use Haiku for Claude or the app’s Codex manager default. **Automatic** selects the provider based on the participants. Request reports use the same model and Codex profile.
 
 Use **Room manager instructions** to describe how this room assigns work and when the manager should ask a question. For example, in a data export room, enter “If the request leaves the file format open, ask which format to use before assigning the export.”
 
@@ -114,7 +117,7 @@ When the manager asks, the assignment waits. A suggested reply appears in the em
 
 | What you want to do | Where to find it |
 | --- | --- |
-| Distribute work | Under **Room Settings → Room manager (assignment, summaries, reports)**, choose Automatic, Claude, or Codex. Independent assignments can run in parallel up to the room’s concurrency limit. |
+| Distribute work | Under **Room Settings → Manager**, choose Automatic, Claude, or Codex. Independent assignments can run in parallel up to the room’s concurrency limit. |
 | Schedule a message | Choose a recipient and a local time in the room. Send daily, weekly on a chosen weekday, or once on a specific date. Keep the app running at the scheduled time. |
 | Share files and open links | Participants can attach files from outside the project folder. Web links in chats and reports open in your default browser. |
 | Finish a handoff | The participant who receives a one-to-one handoff can report the result directly. Configured cross-reviews, integration checks, and final checks you request still run. |
@@ -122,7 +125,7 @@ When the manager asks, the assignment waits. A suggested reply appears in the em
 | Connect external tools | Configure MCP servers in the global settings of Claude Code or Codex CLI. ACP participants use their agent’s tool settings. Participants can use available CLIs and Computer Use directly and carry findings from the room forward when switching models. |
 | Invite a participant to another room | Save their profile in the **Participant Store** on the home screen. Linked rooms share personality updates and keep their own roles. |
 | Manage a long conversation | Use the automatic compaction setting for each AI or choose a token threshold in room settings. Manual compaction is available for active Claude sessions. |
-| Back up a room | Make a backup in room settings and choose **Restore Backup** on the home screen. Threadrove restores the conversation, attachments, participants, and room documents in a separate room with fresh AI sessions. |
+| Back up a room | Make a backup in room settings and choose **Restore Backup** in **Manual setup**. Threadrove restores the conversation, attachments, participants, and room documents in a separate room with fresh AI sessions. |
 
 ## Use the same room from a terminal
 
