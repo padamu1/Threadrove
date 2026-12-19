@@ -20,3 +20,10 @@ h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.04em;line-height:1.35;margin:
 aside p{margin-bottom:0}
 footer{flex-wrap:wrap;justify-content:space-between}
 @media(max-width:850px){section{display:block;padding:48px 0}img{margin-top:36px}aside{padding:28px}nav,footer{gap:15px}body{font-size:16px}}
+article{padding:6% 0;border-bottom:1px solid #dedad4}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:28px 0}
+dt{font-weight:700;color:#226962;font-size:1.15em;line-height:1.4}
+dd{margin:10px 0 0;color:#544f49}
+article a{font-weight:600;color:#226962}
+@media(max-width:850px){article{padding:40px 0}dl{grid-template-columns:1fr;gap:24px}}
+@media(max-width:380px){nav{flex-wrap:wrap;gap:10px}nav strong{font-size:18px}}
