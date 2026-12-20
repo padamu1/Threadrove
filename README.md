@@ -4,13 +4,21 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/threadrove-cli-skill-3.8.2.zip) · [What’s new in 3.8.2](https://github.com/padamu1/Threadrove/releases/tag/v3.8.2) · [SHA-256](releases/v3.8.2/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.8.3/Threadrove-3.8.3-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.3/Threadrove-3.8.3-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.3/threadrove-cli-skill-3.8.3.zip) · [What’s new in 3.8.3](https://github.com/padamu1/Threadrove/releases/tag/v3.8.3) · [SHA-256](releases/v3.8.3/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.8.2** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-x64.zip)
+**macOS 3.8.3** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.3/Threadrove-3.8.3-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.3/Threadrove-3.8.3-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.3/Threadrove-3.8.3-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.3/Threadrove-3.8.3-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-## What’s new in 3.8.2
+## What’s new in 3.8.3
+
+- Open **Room Settings → General → Change working directory** to choose a folder or enter its full path. In the local web view, enter a path on the computer running Threadrove.
+- In **Room setup**, ask “Change the working directory to `~/Projects/SaveDemo-v2`”. Review both paths and choose **Apply Now** or **Apply from next task**.
+- Chat history and participant settings stay in the room. Each participant starts a fresh AI session in the new folder. Files stay in place. You can schedule a change while work is running. Close the room terminal before switching folders.
+
+![Changing the working directory in Room Settings](docs/media/path-en-383.png)
+
+## Goal mode
 
 - Select **Goal mode** above the message box and describe what counts as done. When the queue empties, the room manager checks results and verification records and assigns unfinished work. Ordinary messages keep their existing behavior.
 - Track completed and remaining items above the conversation. Send additional requirements while work is running, or pause, edit and resume the goal. You can resume a saved goal after reopening the app.

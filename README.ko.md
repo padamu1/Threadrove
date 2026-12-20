@@ -4,13 +4,21 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/threadrove-cli-skill-3.8.2.zip) · [3.8.2 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.8.2) · [SHA-256](releases/v3.8.2/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.8.3/Threadrove-3.8.3-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.3/Threadrove-3.8.3-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.3/threadrove-cli-skill-3.8.3.zip) · [3.8.3 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.8.3) · [SHA-256](releases/v3.8.3/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.8.2** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-x64.zip)
+**macOS 3.8.3** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.3/Threadrove-3.8.3-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.3/Threadrove-3.8.3-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.3/Threadrove-3.8.3-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.3/Threadrove-3.8.3-mac-x64.zip)
 
 Windows에서는 설치 파일이나 포터블 ZIP을, Mac에서는 칩에 맞는 DMG 또는 ZIP을 사용하세요. Mac 앱은 임시 서명되어 있으며 Apple 공증을 받지 않았습니다. 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
-## 3.8.2에서 달라진 점
+## 3.8.3에서 달라진 점
+
+- **방 설정 → 일반 → 작업 경로 변경**에서 폴더를 선택하거나 전체 경로를 입력하세요. 로컬 웹에서는 앱이 실행 중인 컴퓨터의 경로를 입력하세요.
+- **방 구성**에 “작업 경로를 `~/Projects/SaveDemo-v2`로 변경해 줘”라고 요청하세요. 변경 전후 경로를 확인하고 **지금 적용** 또는 **다음 작업부터 적용**을 선택할 수 있습니다.
+- 대화와 참여자 설정은 유지됩니다. 새 경로에서는 모든 참여자가 새 AI 세션으로 시작합니다. 파일은 이동하지 않습니다. 작업 중에는 변경을 예약할 수 있으며, 경로를 바꾸기 전에 방 터미널을 닫아 주세요.
+
+![채팅방 설정에서 작업 경로를 변경하는 화면](docs/media/path-ko-383.png)
+
+## 목표 달성 모드
 
 - 메시지 입력창 위에서 **목표 달성 모드**를 켜고 완료 조건을 적어 보내세요. 대기열이 비면 방 매니저가 작업 결과와 검증 기록을 확인하고 남은 일을 다시 배정합니다. 일반 메시지는 기존 방식으로 처리됩니다.
 - 채팅방 상단에서 완료 항목과 남은 작업을 확인하세요. 진행 중에 추가 조건을 보내거나, 일시정지한 뒤 목표를 수정하고 재개할 수 있습니다. 앱을 다시 열면 저장된 목표를 직접 재개할 수 있습니다.
