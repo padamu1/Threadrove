@@ -16,6 +16,8 @@ Select **Terminal** at the top of a desktop room to run commands or sign back in
 
 Expand the terminal to inspect output or collapse it to keep chatting while a command runs. Leaving the room or closing the app ends the session. Terminal input and output stay out of the chat.
 
+![Example of a test run in the room terminal with the Participants tab open](docs/media/terminal-en-381.png)
+
 ## Room sidebar and role-specific reviews
 
 **Keep the conversation open while you manage the room.** Switch between participants, room settings and storage in the sidebar. Change a model or effort level on a participant’s card. In **Storage**, search for a name or path such as `memory/save-format.md`. Drag the divider to resize the sidebar or double-click it to reset the width.
@@ -47,7 +49,7 @@ Independent reviewers can check changed files without seeing the author's conclu
 
 Reports now read like scrolling documents. Short answers stay as text. Longer reports can include several diagrams next to the sections they explain. Customize the writing guide under **Settings → Request report skill**.
 
-![An author investigates an autosave freeze and a reviewer checks an older save file in the same room](docs/media/room-en-280.png)
+![An author investigates an autosave freeze and a reviewer checks an older save file in the same room](docs/media/room-en-381.png)
 
 *Screenshots show Threadrove 2.8.0 on Windows and in the local browser interface. The room, conversation, and documents are examples.*
 
@@ -72,7 +74,7 @@ In the desktop app, choose **Settings → Start local web**. A browser opens on 
 
 Each room opens in the browser at its latest 60 messages. Use **Previous** and **Next** to move through the conversation, or **Latest** to return to the newest messages.
 
-![The local web room showing messages 5–64 of 64 and the Previous, Next, and Latest controls](docs/media/local-web-en-280.png)
+![The local web room showing messages 5–64 of 64 and the Previous, Next, and Latest controls](docs/media/local-web-en-381.png)
 
 ## Follow long-running work
 
@@ -88,7 +90,7 @@ If you add a requirement while a participant is working, Threadrove can queue it
 2. Describe the problem and what would count as a fix. For example, “Find and fix the freeze during autosave, then check that a save from the previous version still opens.” Use `@name` to address a participant directly.
 3. For a different team, choose **Create room by chat**, describe the roles, and review the preview. In an existing room, open **Room setup** to review and apply changes. You can follow progress while the setup is being generated and retry a failed setup request with the same text.
 
-![Manual setup with the implementation and review preset selected](docs/media/create-en-280.png)
+![Manual setup with the implementation and review preset selected](docs/media/create-en-381.png)
 
 ## Add an agent to the room
 
@@ -109,7 +111,7 @@ Open **Storage** in the room sidebar to create or edit Markdown documents. For e
 
 Participants are instructed to pass the **absolute paths to room memory and relevant documents** when delegating to a subagent. If a subagent has findings to record, its parent assigns a separate output file. Another participant’s subagent can read that file directly. Each agent keeps its own conversation history. Read-only tasks return findings to the parent participant.
 
-![The Room Store with a regression procedure, save-format note, autosave plan, and compatibility checklist](docs/media/memory-en-280.png)
+![The Storage tab showing regression.md under Skill and a search field for room documents](docs/media/memory-en-381.png)
 
 ## Configure the room manager
 
