@@ -4,19 +4,27 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.8.1/Threadrove-3.8.1-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.1/Threadrove-3.8.1-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.1/threadrove-cli-skill-3.8.1.zip) · [3.8.1 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.8.1) · [SHA-256](releases/v3.8.1/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/threadrove-cli-skill-3.8.2.zip) · [3.8.2 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.8.2) · [SHA-256](releases/v3.8.2/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.8.1** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.1/Threadrove-3.8.1-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.1/Threadrove-3.8.1-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.1/Threadrove-3.8.1-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.1/Threadrove-3.8.1-mac-x64.zip)
+**macOS 3.8.2** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-x64.zip)
 
 Windows에서는 설치 파일이나 포터블 ZIP을, Mac에서는 칩에 맞는 DMG 또는 ZIP을 사용하세요. Mac 앱은 임시 서명되어 있으며 Apple 공증을 받지 않았습니다. 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
-## 3.8.1에서 달라진 점
+## 3.8.2에서 달라진 점
+
+- 메시지 입력창 위에서 **목표 달성 모드**를 켜고 완료 조건을 적어 보내세요. 대기열이 비면 방 매니저가 작업 결과와 검증 기록을 확인하고 남은 일을 다시 배정합니다. 일반 메시지는 기존 방식으로 처리됩니다.
+- 채팅방 상단에서 완료 항목과 남은 작업을 확인하세요. 진행 중에 추가 조건을 보내거나, 일시정지한 뒤 목표를 수정하고 재개할 수 있습니다. 앱을 다시 열면 저장된 목표를 직접 재개할 수 있습니다.
+- 사용자 확인이 필요하거나 같은 항목이 세 번 연속 남으면 멈춥니다. 매니저 연결과 응답을 확인할 수 없을 때도 완료로 처리하지 않습니다. 방의 발언·검토 한도는 유지되며 추가 호출로 사용량과 비용이 늘 수 있습니다.
+
+![목표 달성 모드에서 완료한 두 단계와 남은 호환성 검증을 확인하는 예시](docs/media/goal-ko-382.png)
+
+## 방에서 터미널 열기
 
 데스크톱 채팅방 상단에서 **터미널**을 누르면 프로젝트 폴더에서 바로 명령을 실행하거나 CLI에 다시 로그인할 수 있습니다. Windows에서는 PowerShell, macOS에서는 기본 로그인 셸이 열립니다.
 
 터미널을 펼쳐 출력을 확인하거나 접어 두고 대화를 이어 가세요. 접어도 명령은 계속 실행되며, 방을 나가거나 앱을 닫으면 세션이 끝납니다. 입력과 출력은 채팅에 공유되지 않습니다.
 
-![프로젝트 폴더에서 테스트를 실행하는 방 터미널과 참여자 탭 예시](docs/media/terminal-ko-381.png)
+![프로젝트 폴더에서 테스트를 실행하는 방 터미널과 참여자 탭 예시](docs/media/terminal-ko-382.png)
 
 ## 사이드바와 역할별 검증
 
@@ -49,7 +57,7 @@ macOS에서는 웹과 다른 앱에서 이미지를 붙여넣을 때 발생하�
 
 보고서는 결론부터 읽고 아래로 스크롤하는 문서로 바뀌었습니다. 짧은 답은 텍스트로 끝나고, 긴 보고서는 필요한 곳마다 그림을 넣을 수 있습니다. **설정 → 요청별 보고서 스킬**에서 작성 지침을 바꿀 수 있습니다.
 
-![저장 중 화면 멈춤을 조사한 작성자와 이전 저장 파일을 확인한 검토자의 대화](docs/media/room-ko-381.png)
+![저장 중 화면 멈춤을 조사한 작성자와 이전 저장 파일을 확인한 검토자의 대화](docs/media/room-ko-382.png)
 
 *Threadrove 2.8.0의 Windows 앱과 로컬 웹 화면입니다. 방, 대화, 문서는 사용 예시입니다.*
 
@@ -74,7 +82,7 @@ Slack은 기본적으로 꺼져 있습니다. 기존 별도 리스너를 사용�
 
 브라우저에서 방을 열면 최근 메시지 60개가 보입니다. **이전**과 **다음**으로 대화 기록을 탐색하고 **최근**으로 최신 메시지에 돌아올 수 있습니다.
 
-![로컬 웹 방에서 전체 메시지 64개 중 5–64번과 이전·다음·최근 버튼이 표시되는 화면](docs/media/local-web-ko-381.png)
+![로컬 웹 방에서 전체 메시지 64개 중 5–64번과 이전·다음·최근 버튼이 표시되는 화면](docs/media/local-web-ko-382.png)
 
 ## 오래 걸리는 작업의 결과 확인하기
 
@@ -90,7 +98,7 @@ Unity 같은 외부 도구가 준비 중이면 Claude와 Codex 모두 재확인�
 2. 방에 “자동 저장 중 화면이 멈추는 원인을 고치고, 이전 버전의 저장 파일도 열리는지 확인해 줘”처럼 요청과 완료 조건을 함께 적습니다. 특정 참가자에게 직접 맡기려면 `@이름`을 사용하세요.
 3. 다른 팀 구성이 필요하면 홈의 **대화로 방 만들기**에서 역할을 설명하고 미리보기를 확인하세요. 기존 방에서는 **방 구성**에서 변경할 내용을 검토하고 적용할 수 있습니다. 구성안을 만드는 동안 진행 상태가 표시되며, 실패하면 입력한 내용으로 다시 시도할 수 있습니다.
 
-![수동으로 만들기에서 구현과 검토 프리셋을 선택한 화면](docs/media/create-ko-381.png)
+![수동으로 만들기에서 구현과 검토 프리셋을 선택한 화면](docs/media/create-ko-382.png)
 
 ## 방에 에이전트 추가하기
 
@@ -111,7 +119,7 @@ Unity 같은 외부 도구가 준비 중이면 Claude와 Codex 모두 재확인�
 
 참가자가 하위 에이전트에 작업을 맡길 때 **이 방의 메모리 폴더와 읽을 문서의 절대경로**를 함께 전달하도록 안내합니다. 기록할 결과가 있으면 자식별로 쓸 파일을 지정합니다. 다른 참가자의 하위 에이전트도 그 문서를 직접 읽을 수 있습니다. 각 에이전트의 대화 이력은 별도로 유지되고, 읽기 전용 작업은 발견 사항을 부모 참가자에게 반환합니다.
 
-![저장소의 스킬 탭에 표시된 regression.md와 문서 검색창](docs/media/memory-ko-381.png)
+![저장소의 스킬 탭에 표시된 regression.md와 문서 검색창](docs/media/memory-ko-382.png)
 
 ## 방 매니저 설정하기
 

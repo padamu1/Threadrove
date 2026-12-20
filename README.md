@@ -4,19 +4,27 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.8.1/Threadrove-3.8.1-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.1/Threadrove-3.8.1-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.1/threadrove-cli-skill-3.8.1.zip) · [What’s new in 3.8.1](https://github.com/padamu1/Threadrove/releases/tag/v3.8.1) · [SHA-256](releases/v3.8.1/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/threadrove-cli-skill-3.8.2.zip) · [What’s new in 3.8.2](https://github.com/padamu1/Threadrove/releases/tag/v3.8.2) · [SHA-256](releases/v3.8.2/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.8.1** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.1/Threadrove-3.8.1-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.1/Threadrove-3.8.1-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.1/Threadrove-3.8.1-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.1/Threadrove-3.8.1-mac-x64.zip)
+**macOS 3.8.2** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.2/Threadrove-3.8.2-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-## What’s new in 3.8.1
+## What’s new in 3.8.2
+
+- Select **Goal mode** above the message box and describe what counts as done. When the queue empties, the room manager checks results and verification records and assigns unfinished work. Ordinary messages keep their existing behavior.
+- Track completed and remaining items above the conversation. Send additional requirements while work is running, or pause, edit and resume the goal. You can resume a saved goal after reopening the app.
+- Work pauses when you need to act or the same items remain after three consecutive checks. An unavailable manager or invalid verdict leaves the goal open. Room turn and review limits still apply. Additional calls may increase usage and costs.
+
+![Goal mode showing two completed steps and one remaining compatibility check](docs/media/goal-en-382.png)
+
+## Open a terminal in the room
 
 Select **Terminal** at the top of a desktop room to run commands or sign back into a CLI in the project folder. Threadrove opens PowerShell on Windows and your default login shell on macOS.
 
 Expand the terminal to inspect output or collapse it to keep chatting while a command runs. Leaving the room or closing the app ends the session. Terminal input and output stay out of the chat.
 
-![Example of a test run in the room terminal with the Participants tab open](docs/media/terminal-en-381.png)
+![Example of a test run in the room terminal with the Participants tab open](docs/media/terminal-en-382.png)
 
 ## Room sidebar and role-specific reviews
 
@@ -49,7 +57,7 @@ Independent reviewers can check changed files without seeing the author's conclu
 
 Reports now read like scrolling documents. Short answers stay as text. Longer reports can include several diagrams next to the sections they explain. Customize the writing guide under **Settings → Request report skill**.
 
-![An author investigates an autosave freeze and a reviewer checks an older save file in the same room](docs/media/room-en-381.png)
+![An author investigates an autosave freeze and a reviewer checks an older save file in the same room](docs/media/room-en-382.png)
 
 *Screenshots show Threadrove 2.8.0 on Windows and in the local browser interface. The room, conversation, and documents are examples.*
 
@@ -74,7 +82,7 @@ In the desktop app, choose **Settings → Start local web**. A browser opens on 
 
 Each room opens in the browser at its latest 60 messages. Use **Previous** and **Next** to move through the conversation, or **Latest** to return to the newest messages.
 
-![The local web room showing messages 5–64 of 64 and the Previous, Next, and Latest controls](docs/media/local-web-en-381.png)
+![The local web room showing messages 5–64 of 64 and the Previous, Next, and Latest controls](docs/media/local-web-en-382.png)
 
 ## Follow long-running work
 
@@ -90,7 +98,7 @@ If you add a requirement while a participant is working, Threadrove can queue it
 2. Describe the problem and what would count as a fix. For example, “Find and fix the freeze during autosave, then check that a save from the previous version still opens.” Use `@name` to address a participant directly.
 3. For a different team, choose **Create room by chat**, describe the roles, and review the preview. In an existing room, open **Room setup** to review and apply changes. You can follow progress while the setup is being generated and retry a failed setup request with the same text.
 
-![Manual setup with the implementation and review preset selected](docs/media/create-en-381.png)
+![Manual setup with the implementation and review preset selected](docs/media/create-en-382.png)
 
 ## Add an agent to the room
 
@@ -111,7 +119,7 @@ Open **Storage** in the room sidebar to create or edit Markdown documents. For e
 
 Participants are instructed to pass the **absolute paths to room memory and relevant documents** when delegating to a subagent. If a subagent has findings to record, its parent assigns a separate output file. Another participant’s subagent can read that file directly. Each agent keeps its own conversation history. Read-only tasks return findings to the parent participant.
 
-![The Storage tab showing regression.md under Skill and a search field for room documents](docs/media/memory-en-381.png)
+![The Storage tab showing regression.md under Skill and a search field for room documents](docs/media/memory-en-382.png)
 
 ## Configure the room manager
 
