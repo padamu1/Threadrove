@@ -13,8 +13,8 @@
 <meta property="og:description" content="Claude Code, Codex CLI, ACP 에이전트와 한 방에서 작업하세요. 구현을 맡기고 코드와 디자인을 각각 검토한 뒤, 같은 대화에서 결과를 확인할 수 있습니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://padamu1.github.io/Threadrove/ko/">
-<meta property="og:image" content="https://padamu1.github.io/Threadrove/room-ko.png?v=382">
-<link rel="stylesheet" href="../style.css?v=382">
+<meta property="og:image" content="https://padamu1.github.io/Threadrove/room-ko.png?v=383">
+<link rel="stylesheet" href="../style.css?v=383">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -22,14 +22,14 @@
   "name": "Threadrove",
   "url": "https://padamu1.github.io/Threadrove/ko/",
   "description": "Claude Code, Codex CLI, ACP 에이전트와 한 방에서 작업하세요. 구현을 맡기고 코드와 디자인을 각각 검토한 뒤, 같은 대화에서 결과를 확인할 수 있습니다.",
-  "softwareVersion": "3.8.2",
+  "softwareVersion": "3.8.3",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": [
     "Windows",
     "macOS"
   ],
   "downloadUrl": "https://github.com/padamu1/Threadrove/releases/latest",
-  "screenshot": "https://padamu1.github.io/Threadrove/room-ko.png?v=382",
+  "screenshot": "https://padamu1.github.io/Threadrove/room-ko.png?v=383",
   "sameAs": "https://github.com/padamu1/Threadrove"
 }
 </script>
@@ -39,29 +39,29 @@
 <main>
 <section>
 <div>
-<small>v3.8.2 &nbsp; / &nbsp; Windows &nbsp; / &nbsp; macOS</small>
+<small>v3.8.3 &nbsp; / &nbsp; Windows &nbsp; / &nbsp; macOS</small>
 <h1>Threadrove</h1>
 <p>Claude Code, Codex CLI, ACP 에이전트와 한 방에서 작업하세요. 구현을 맡기고 코드와 디자인을 각각 검토한 뒤, 같은 대화에서 결과를 확인할 수 있습니다.</p>
 <a class="primary" href="https://github.com/padamu1/Threadrove/releases/latest">최신 버전 다운로드 ↓</a>
 <a href="https://github.com/padamu1/Threadrove/blob/main/README.ko.md">시작 가이드 ↗</a>
 </div>
-<a href="../room-ko.png?v=382"><img width="1180" height="800" src="../room-ko.png?v=382" alt="Threadrove 3.8.2에서 목표 달성 모드로 진행 중인 저장 파일 호환성 확인 작업"></a>
+<a href="../room-ko.png?v=383"><img width="1180" height="800" src="../room-ko.png?v=383" alt="채팅방 설정에서 작업 경로를 변경하는 화면"></a>
 </section>
 <aside>
 <h2>“저장할 때 멈추는 문제를 고쳐 줘. 예전 파일도 열리는지 확인해 줘.”</h2>
 <p>사용할 CLI에 로그인하고 프로젝트 폴더를 선택하세요. 방에서 한 명에게는 저장 로직 수정을, 다른 한 명에게는 이전 버전의 파일을 읽는 코드 검토를 맡기세요. 같은 AI 서비스로 두 역할을 구성하거나 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 추가할 수도 있습니다.</p>
 </aside>
 <article>
-<h2>3.8.2에서 달라진 점</h2>
+<h2>3.8.3에서 달라진 점</h2>
 <dl>
-<div><dt>목표 달성 모드로 시작하기</dt>
-<dd>입력창 위에서 목표 달성 모드를 켜고 완료 조건을 적으세요. 예를 들어 “저장 중 멈춤을 해결하고 이전 파일이 열리는지 확인해 줘”라고 요청할 수 있습니다.</dd></div>
-<div><dt>남은 작업 확인하기</dt>
-<dd>작업 대기열이 비면 방 매니저가 결과와 검증 기록을 확인하고 남은 일을 다시 배정합니다. 채팅방 위에서 진행 상황을 확인하고 추가 조건을 보낼 수 있습니다.</dd></div>
-<div><dt>목표 수정과 재개</dt>
-<dd>일시정지한 뒤 목표를 수정하거나 앱을 다시 열어 이어 가세요. 같은 항목이 세 번 연속 남거나 사용자 확인이 필요하면 멈춥니다. 방의 발언·검토 한도는 유지됩니다.</dd></div>
+<div><dt>폴더 직접 선택하기</dt>
+<dd>방 설정 → 일반 → 작업 경로 변경에서 폴더를 선택하거나 전체 경로를 입력하세요. 로컬 웹에서는 앱이 실행 중인 컴퓨터의 경로를 입력하세요.</dd></div>
+<div><dt>방 구성에서 요청하기</dt>
+<dd>방 구성에 “작업 경로를 ~/Projects/SaveDemo-v2로 변경해 줘”라고 요청하세요. 변경 전후 경로를 확인하고 지금 적용 또는 다음 작업부터 적용을 선택할 수 있습니다.</dd></div>
+<div><dt>대화와 참여자 유지하기</dt>
+<dd>대화와 참여자 설정은 유지됩니다. 새 경로에서는 모든 참여자가 새 AI 세션으로 시작합니다. 파일은 이동하지 않습니다. 작업 중에는 변경을 예약할 수 있으며, 경로를 바꾸기 전에 방 터미널을 닫아 주세요.</dd></div>
 </dl>
-<a href="https://github.com/padamu1/Threadrove/releases/tag/v3.8.2">3.8.2 변경 내역과 다운로드 ↗</a>
+<a href="https://github.com/padamu1/Threadrove/releases/tag/v3.8.3">3.8.3 변경 내역과 다운로드 ↗</a>
 </article>
 </main>
 <footer><a href="https://github.com/padamu1/Threadrove">padamu1 / Threadrove</a><a href="https://github.com/padamu1/Threadrove/releases">버전별 변경 내역</a></footer>
