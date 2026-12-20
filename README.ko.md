@@ -4,19 +4,24 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.8.4/Threadrove-3.8.4-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.4/Threadrove-3.8.4-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.4/threadrove-cli-skill-3.8.4.zip) · [3.8.4 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.8.4) · [SHA-256](releases/v3.8.4/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/threadrove-cli-skill-3.8.5.zip) · [3.8.5 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.8.5) · [SHA-256](releases/v3.8.5/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.8.4** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.4/Threadrove-3.8.4-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.4/Threadrove-3.8.4-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.4/Threadrove-3.8.4-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.4/Threadrove-3.8.4-mac-x64.zip)
+**macOS 3.8.5** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-mac-x64.zip)
 
 Windows에서는 설치 파일이나 포터블 ZIP을, Mac에서는 칩에 맞는 DMG 또는 ZIP을 사용하세요. Mac 앱은 임시 서명되어 있으며 Apple 공증을 받지 않았습니다. 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
-## 3.8.4에서 달라진 점
+## 3.8.5에서 달라진 점
+
+- 목표를 시작하거나 재개하면 상단바에 일시정지 버튼이 바로 나타납니다. 채팅방 목록을 거쳐 다시 들어갈 필요가 없습니다.
+- 매니저가 목표 달성 여부를 확인할 때도 상태가 갱신됩니다. 늦게 도착한 방 정보가 최신 실행 상태를 덮어쓰던 문제도 수정했습니다.
+
+![목표 완료 확인 중인 상단바에 일시정지 버튼이 표시된 채팅방](docs/media/goal-ko-385.png)
+
+## 작업 중에 지침 보내기
 
 - 목표 달성 모드로 작업 중에 “이전 버전의 저장 파일도 확인해 줘”처럼 채팅을 보내세요. 원래 목표와 진행 중인 작업은 유지됩니다. 참여자는 다음 차례에 추가 지침을 확인합니다. 특정 참여자에게 맡기려면 이름 앞에 `@`를 붙이세요.
 - 목표 확인 중에 추가 지침이 도착하면 매니저가 새 지침까지 반영해 완료 여부를 다시 판단합니다. 기존 발언 한도는 유지됩니다.
 - 보고서를 켠 방에서는 목표 달성 후 최종 보고서를 한 번 생성합니다. 중간 단계와 일시정지 시에는 보고서를 만들지 않습니다. 일반 채팅의 보고서 설정은 그대로입니다.
-
-![목표 진행 상황을 보면서 검토자에게 이전 버전 저장 파일 확인을 요청하는 채팅](docs/media/guidance-ko-384.png)
 
 ## 방의 작업 경로 변경
 

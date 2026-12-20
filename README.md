@@ -4,19 +4,24 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.8.4/Threadrove-3.8.4-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.4/Threadrove-3.8.4-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.4/threadrove-cli-skill-3.8.4.zip) · [What’s new in 3.8.4](https://github.com/padamu1/Threadrove/releases/tag/v3.8.4) · [SHA-256](releases/v3.8.4/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/threadrove-cli-skill-3.8.5.zip) · [What’s new in 3.8.5](https://github.com/padamu1/Threadrove/releases/tag/v3.8.5) · [SHA-256](releases/v3.8.5/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.8.4** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.4/Threadrove-3.8.4-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.4/Threadrove-3.8.4-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.4/Threadrove-3.8.4-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.4/Threadrove-3.8.4-mac-x64.zip)
+**macOS 3.8.5** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-## What’s new in 3.8.4
+## What’s new in 3.8.5
+
+- The Pause button now appears as soon as you start or resume a goal. You can stay in the room throughout the run.
+- The bar shows when the manager is checking completion. A delayed room refresh can no longer overwrite a newer run status.
+
+![The Pause button in the Goal mode bar while the manager checks completion](docs/media/goal-en-385.png)
+
+## Guide work in progress
 
 - During Goal mode, send a message such as “Check a save from the previous version too.” The original goal stays in place and the current turn continues. Participants receive your guidance on their next turn. Use an `@mention` to address a specific participant.
 - If guidance arrives during a completion check, the manager reassesses the goal with the new instructions. The room’s turn limit still applies.
 - With reports enabled, the room generates one final report once the goal is met. Intermediate steps and pauses produce no reports. Ordinary chat keeps its existing report settings.
-
-![A user asks the reviewer to check an older save while the goal is in progress](docs/media/guidance-en-384.png)
 
 ## Change a room’s working directory
 
