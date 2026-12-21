@@ -4,19 +4,19 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.8.9/Threadrove-3.8.9-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.9/Threadrove-3.8.9-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.9/threadrove-cli-skill-3.8.9.zip) · [3.8.9 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.8.9) · [SHA-256](releases/v3.8.9/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/threadrove-cli-skill-3.9.0.zip) · [3.9.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.9.0) · [SHA-256](releases/v3.9.0/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.8.9** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.9/Threadrove-3.8.9-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.9/Threadrove-3.8.9-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.9/Threadrove-3.8.9-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.9/Threadrove-3.8.9-mac-x64.zip)
+**macOS 3.9.0** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-x64.zip)
 
 Windows에서는 설치 파일이나 포터블 ZIP을, Mac에서는 칩에 맞는 DMG 또는 ZIP을 사용하세요. Mac 앱은 임시 서명되어 있으며 Apple 공증을 받지 않았습니다. 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
-## 3.8.9에서 달라진 점
+## 3.9.0에서 달라진 점
 
-- Unity CLI의 컴파일 및 테스트 결과를 확인합니다. 필터에 일치한 테스트가 0건이면 통과로 처리하지 않으며, 전체 이름으로 다시 실행한 결과를 반영합니다.
-- 보고서를 켠 방에서는 별도의 결과 요약 단계 없이 최종 보고서를 생성합니다. 새로운 검증 성공 기록이 생기면 같은 목표 목록에서도 작업을 이어갑니다.
-- 자동 중단 보고서에는 참여자별 답변과 판정 사유가 남습니다. 새 대화를 시작하면 일시정지된 이전 목표는 접히며 다시 펼쳐 재개할 수 있습니다.
+- 같은 방이나 다른 방의 참여자와 AI 세션을 공유할 수 있습니다. 방 목록에서 공유 표시를 누르거나 참여자 카드에서 세션 ID와 연결된 역할을 확인하세요. 기존 참여자는 직접 연결하기 전까지 각자 세션을 사용합니다.
+- 참여자 카드에서 세션 변경 → ID 입력을 선택하면 이 컴퓨터에서 같은 작업 경로로 사용한 Claude Code 또는 Codex CLI 세션을 이어갈 수 있습니다. ACP는 재개를 지원하는 에이전트가 반환한 세션만 연결합니다.
+- 같은 세션의 요청은 Threadrove 안에서 순서대로 실행합니다. 역할과 방 기록은 따로 유지되지만 AI가 기억하는 내용은 연결된 다른 방에 전달될 수 있습니다. 신뢰하는 방끼리만 연결하고 외부 앱에서 동시에 실행하지 마세요.
 
-![자동 저장 문제 해결 계획 5개 중 완료한 2개와 남은 작업 3개](docs/media/goal-ko-388.png)
+![두 방에서 세 역할이 공유하는 AI 세션](docs/media/session-ko-390.png)
 
 ## 작업 중에 지침 보내기
 

@@ -4,19 +4,19 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.8.9/Threadrove-3.8.9-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.9/Threadrove-3.8.9-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.9/threadrove-cli-skill-3.8.9.zip) · [What’s new in 3.8.9](https://github.com/padamu1/Threadrove/releases/tag/v3.8.9) · [SHA-256](releases/v3.8.9/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/threadrove-cli-skill-3.9.0.zip) · [What’s new in 3.9.0](https://github.com/padamu1/Threadrove/releases/tag/v3.9.0) · [SHA-256](releases/v3.9.0/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.8.9** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.9/Threadrove-3.8.9-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.9/Threadrove-3.8.9-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.9/Threadrove-3.8.9-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.9/Threadrove-3.8.9-mac-x64.zip)
+**macOS 3.9.0** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-## What’s new in 3.8.9
+## What’s new in 3.9.0
 
-- Threadrove recognizes Unity CLI compilation and test results. A filter matching zero tests does not count as a pass. A subsequent run with a fully qualified name can provide the missing evidence.
-- With reports enabled, Threadrove handles the final summary automatically. A newly verified command counts as progress even when the checklist stays the same.
-- Automatic pause reports include replies from each participant and the reason for the decision. Starting a new conversation collapses a paused goal. Expand it to resume.
+- Share an AI session across roles in one room or across rooms. Select the shared badge in the room list or open a participant card to see the session ID and linked roles. Existing participants keep their own sessions until you connect them.
+- Choose Change session → Enter ID to resume a local Claude Code or Codex CLI session from the same project folder. ACP links require a session returned by an agent that supports resuming or loading it.
+- Threadrove runs requests for the same session in order. Roles and chat logs stay separate, but the AI can carry context between linked rooms. Link only trusted rooms and avoid running the same session in another app at the same time.
 
-![A five-step autosave plan with two completed items and three remaining steps](docs/media/goal-en-388.png)
+![Three roles sharing one AI session across two rooms](docs/media/session-en-390.png)
 
 ## Guide work in progress
 
