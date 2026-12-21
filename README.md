@@ -4,18 +4,19 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/threadrove-cli-skill-3.8.5.zip) · [What’s new in 3.8.5](https://github.com/padamu1/Threadrove/releases/tag/v3.8.5) · [SHA-256](releases/v3.8.5/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.8.6/Threadrove-3.8.6-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.6/Threadrove-3.8.6-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.6/threadrove-cli-skill-3.8.6.zip) · [What’s new in 3.8.6](https://github.com/padamu1/Threadrove/releases/tag/v3.8.6) · [SHA-256](releases/v3.8.6/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.8.5** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.5/Threadrove-3.8.5-mac-x64.zip)
+**macOS 3.8.6** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.6/Threadrove-3.8.6-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.6/Threadrove-3.8.6-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.8.6/Threadrove-3.8.6-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.8.6/Threadrove-3.8.6-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-## What’s new in 3.8.5
+## What’s new in 3.8.6
 
-- The Pause button now appears as soon as you start or resume a goal. You can stay in the room throughout the run.
-- The bar shows when the manager is checking completion. A delayed room refresh can no longer overwrite a newer run status.
+- The manager creates a numbered checklist before participants start work, even when you use an @mention. Follow progress in the Goal mode bar.
+- The manager can revise the plan as participants uncover issues or you add guidance. Resume keeps the current plan. Editing the goal starts a new plan. If planning fails, the room pauses before work begins.
+- During a run, the manager summarizes your request and success criteria in one sentence. Expand **View original request** to read your exact wording. The Pause button stays visible as you scroll through long text and checklists.
 
-![The Pause button in the Goal mode bar while the manager checks completion](docs/media/goal-en-385.png)
+![A request summary, the original request disclosure and progress on the autosave plan](docs/media/goal-en-386.png)
 
 ## Guide work in progress
 
@@ -33,11 +34,9 @@ Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac
 
 ## Goal mode
 
-- Select **Goal mode** above the message box and describe what counts as done. When the queue empties, the room manager checks results and verification records and assigns unfinished work. Ordinary messages keep their existing behavior.
+- Select **Goal mode** above the message box and describe what counts as done. The bar shows **Planning** while the manager prepares the checklist. Participants start automatically when the plan is ready. When the queue empties, the room manager checks results and verification records and assigns unfinished work. Ordinary messages keep their existing behavior.
 - Track completed and remaining items above the conversation. Send additional requirements while work is running, or pause, edit and resume the goal. You can resume a saved goal after reopening the app.
-- Work pauses when you need to act or the same items remain after three consecutive checks. An unavailable manager or invalid verdict leaves the goal open. Room turn and review limits still apply. Additional calls may increase usage and costs.
-
-![Goal mode showing two completed steps and one remaining compatibility check](docs/media/goal-en-382.png)
+- Work pauses when you need to act or the same items remain after three consecutive checks. If planning fails, check your connection and manager model settings, then resume the goal. Room turn and review limits still apply. Additional calls may increase usage and costs.
 
 ## Open a terminal in the room
 
