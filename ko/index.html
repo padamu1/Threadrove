@@ -13,8 +13,8 @@
 <meta property="og:description" content="Claude Code, Codex CLI, ACP 에이전트와 한 방에서 작업하세요. 구현을 맡기고 코드와 디자인을 각각 검토한 뒤, 같은 대화에서 결과를 확인할 수 있습니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://padamu1.github.io/Threadrove/ko/">
-<meta property="og:image" content="https://padamu1.github.io/Threadrove/room-ko.png?v=385">
-<link rel="stylesheet" href="../style.css?v=385">
+<meta property="og:image" content="https://padamu1.github.io/Threadrove/room-ko.png?v=386">
+<link rel="stylesheet" href="../style.css?v=386">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -22,14 +22,14 @@
   "name": "Threadrove",
   "url": "https://padamu1.github.io/Threadrove/ko/",
   "description": "Claude Code, Codex CLI, ACP 에이전트와 한 방에서 작업하세요. 구현을 맡기고 코드와 디자인을 각각 검토한 뒤, 같은 대화에서 결과를 확인할 수 있습니다.",
-  "softwareVersion": "3.8.5",
+  "softwareVersion": "3.8.6",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": [
     "Windows",
     "macOS"
   ],
   "downloadUrl": "https://github.com/padamu1/Threadrove/releases/latest",
-  "screenshot": "https://padamu1.github.io/Threadrove/room-ko.png?v=385",
+  "screenshot": "https://padamu1.github.io/Threadrove/room-ko.png?v=386",
   "sameAs": "https://github.com/padamu1/Threadrove"
 }
 </script>
@@ -39,27 +39,29 @@
 <main>
 <section>
 <div>
-<small>v3.8.5 &nbsp; / &nbsp; Windows &nbsp; / &nbsp; macOS</small>
+<small>v3.8.6 &nbsp; / &nbsp; Windows &nbsp; / &nbsp; macOS</small>
 <h1>Threadrove</h1>
 <p>Claude Code, Codex CLI, ACP 에이전트와 한 방에서 작업하세요. 구현을 맡기고 코드와 디자인을 각각 검토한 뒤, 같은 대화에서 결과를 확인할 수 있습니다.</p>
 <a class="primary" href="https://github.com/padamu1/Threadrove/releases/latest">최신 버전 다운로드 ↓</a>
 <a href="https://github.com/padamu1/Threadrove/blob/main/README.ko.md">시작 가이드 ↗</a>
 </div>
-<a href="../room-ko.png?v=385"><img width="1180" height="800" src="../room-ko.png?v=385" alt="목표 완료 확인 중인 상단바에 일시정지 버튼이 표시된 채팅방"></a>
+<a href="../room-ko.png?v=386"><img width="1180" height="800" src="../room-ko.png?v=386" alt="지시 요약과 원문 보기, 자동 저장 문제 해결 계획의 진행률"></a>
 </section>
 <aside>
 <h2>“저장할 때 멈추는 문제를 고쳐 줘. 예전 파일도 열리는지 확인해 줘.”</h2>
 <p>사용할 CLI에 로그인하고 프로젝트 폴더를 선택하세요. 방에서 한 명에게는 저장 로직 수정을, 다른 한 명에게는 이전 버전의 파일을 읽는 코드 검토를 맡기세요. 같은 AI 서비스로 두 역할을 구성하거나 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 추가할 수도 있습니다.</p>
 </aside>
 <article>
-<h2>3.8.5에서 달라진 점</h2>
+<h2>3.8.6에서 달라진 점</h2>
 <dl>
-<div><dt>일시정지 버튼 바로 표시</dt>
-<dd>목표를 시작하거나 재개하면 상단바에 일시정지 버튼이 바로 나타납니다. 채팅방 목록을 거쳐 다시 들어갈 필요가 없습니다.</dd></div>
-<div><dt>목표 확인 상태 갱신</dt>
-<dd>매니저가 목표 달성 여부를 확인할 때도 상태가 갱신됩니다. 늦게 도착한 방 정보가 최신 실행 상태를 덮어쓰던 문제도 수정했습니다.</dd></div>
+<div><dt>작업 전 계획 수립</dt>
+<dd>매니저가 먼저 작업 계획을 세웁니다. 상단바에 번호가 붙은 항목과 진행률이 표시된 뒤 참여자가 작업을 시작합니다. 직접 @로 참여자를 지정해도 같은 순서로 진행됩니다.</dd></div>
+<div><dt>상황에 맞게 계획 조정</dt>
+<dd>참여자가 발견한 이슈와 추가 지침에 따라 계획을 조정할 수 있습니다. 재개하면 기존 계획을 이어가고, 목표를 수정하면 새 계획을 세웁니다. 계획을 만들지 못하면 작업 시작 전에 일시정지합니다.</dd></div>
+<div><dt>지시 요약과 원문 확인</dt>
+<dd>진행 중에는 매니저가 지시의 핵심과 완료 조건을 한 문장으로 정리해 보여줍니다. **지시 원문 보기**를 펼쳐 원래 요청을 확인하세요. 긴 원문과 목록을 스크롤해도 일시정지 버튼은 계속 보입니다.</dd></div>
 </dl>
-<a href="https://github.com/padamu1/Threadrove/releases/tag/v3.8.5">3.8.5 변경 내역과 다운로드 ↗</a>
+<a href="https://github.com/padamu1/Threadrove/releases/tag/v3.8.6">3.8.6 변경 내역과 다운로드 ↗</a>
 </article>
 </main>
 <footer><a href="https://github.com/padamu1/Threadrove">padamu1 / Threadrove</a><a href="https://github.com/padamu1/Threadrove/releases">버전별 변경 내역</a></footer>
