@@ -13,8 +13,8 @@
 <meta property="og:description" content="Claude Code, Codex CLI, ACP 에이전트와 한 방에서 작업하세요. 구현을 맡기고 코드와 디자인을 각각 검토한 뒤, 같은 대화에서 결과를 확인할 수 있습니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://padamu1.github.io/Threadrove/ko/">
-<meta property="og:image" content="https://padamu1.github.io/Threadrove/room-ko.png?v=387">
-<link rel="stylesheet" href="../style.css?v=387">
+<meta property="og:image" content="https://padamu1.github.io/Threadrove/room-ko.png?v=388">
+<link rel="stylesheet" href="../style.css?v=388">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -22,14 +22,14 @@
   "name": "Threadrove",
   "url": "https://padamu1.github.io/Threadrove/ko/",
   "description": "Claude Code, Codex CLI, ACP 에이전트와 한 방에서 작업하세요. 구현을 맡기고 코드와 디자인을 각각 검토한 뒤, 같은 대화에서 결과를 확인할 수 있습니다.",
-  "softwareVersion": "3.8.7",
+  "softwareVersion": "3.8.8",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": [
     "Windows",
     "macOS"
   ],
   "downloadUrl": "https://github.com/padamu1/Threadrove/releases/latest",
-  "screenshot": "https://padamu1.github.io/Threadrove/room-ko.png?v=387",
+  "screenshot": "https://padamu1.github.io/Threadrove/room-ko.png?v=388",
   "sameAs": "https://github.com/padamu1/Threadrove"
 }
 </script>
@@ -39,29 +39,29 @@
 <main>
 <section>
 <div>
-<small>v3.8.7 &nbsp; / &nbsp; Windows &nbsp; / &nbsp; macOS</small>
+<small>v3.8.8 &nbsp; / &nbsp; Windows &nbsp; / &nbsp; macOS</small>
 <h1>Threadrove</h1>
 <p>Claude Code, Codex CLI, ACP 에이전트와 한 방에서 작업하세요. 구현을 맡기고 코드와 디자인을 각각 검토한 뒤, 같은 대화에서 결과를 확인할 수 있습니다.</p>
 <a class="primary" href="https://github.com/padamu1/Threadrove/releases/latest">최신 버전 다운로드 ↓</a>
 <a href="https://github.com/padamu1/Threadrove/blob/main/README.ko.md">시작 가이드 ↗</a>
 </div>
-<a href="../room-ko.png?v=387"><img width="1180" height="800" src="../room-ko.png?v=387" alt="자동 저장 문제 해결 계획 5개 중 완료한 2개와 남은 작업 3개"></a>
+<a href="../room-ko.png?v=388"><img width="1180" height="800" src="../room-ko.png?v=388" alt="자동 저장 문제 해결 계획 5개 중 완료한 2개와 남은 작업 3개"></a>
 </section>
 <aside>
 <h2>“저장할 때 멈추는 문제를 고쳐 줘. 예전 파일도 열리는지 확인해 줘.”</h2>
 <p>사용할 CLI에 로그인하고 프로젝트 폴더를 선택하세요. 방에서 한 명에게는 저장 로직 수정을, 다른 한 명에게는 이전 버전의 파일을 읽는 코드 검토를 맡기세요. 같은 AI 서비스로 두 역할을 구성하거나 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 추가할 수도 있습니다.</p>
 </aside>
 <article>
-<h2>3.8.7에서 달라진 점</h2>
+<h2>3.8.8에서 달라진 점</h2>
 <dl>
-<div><dt>별도 목표 목록</dt>
-<dd>채팅방 상단의 ‘목표 목록’을 열면 완료한 일과 남은 일을 별도 창에서 볼 수 있습니다. 매니저가 결과를 검증하면 체크 표시와 진행률이 갱신됩니다.</dd></div>
-<div><dt>사용자 확인 분리</dt>
-<dd>지금 참여자가 처리할 수 있는 작업만 진행률에 포함합니다. 사용자 확인과 추후 작업은 따로 정리하고, 작업을 마치면 직접 확인할 항목을 채팅으로 안내합니다. 필수 검증이 막힌 경우에는 완료 처리하지 않습니다.</dd></div>
-<div><dt>자동 중단 보고서</dt>
-<dd>보고서를 켠 방에서 작업이 자동으로 멈추면 중단 사유와 진행 상황을 보고서로 남깁니다. 직접 일시정지하거나 작업이 계속 진행 중일 때는 보고서를 만들지 않습니다.</dd></div>
+<div><dt>상단 체크리스트</dt>
+<dd>채팅방 상단의 목표 바를 펼치면 왼쪽에 미달성, 오른쪽에 달성 항목이 표시됩니다. 좁은 화면에서는 두 목록이 위아래로 이어집니다.</dd></div>
+<div><dt>항목별 근거 확인</dt>
+<dd>매니저가 항목별로 근거를 확인합니다. 한 참여자가 자기 몫을 끝내도 아직 확인하지 않은 항목은 목록에 남습니다.</dd></div>
+<div><dt>막히지 않은 작업 계속하기</dt>
+<dd>한 항목이 막혀도 다른 담당자가 진행할 수 있는 점검은 계속 배정합니다. 필수 검증을 통과하지 못하면 전체 목표를 완료 처리하지 않습니다.</dd></div>
 </dl>
-<a href="https://github.com/padamu1/Threadrove/releases/tag/v3.8.7">3.8.7 변경 내역과 다운로드 ↗</a>
+<a href="https://github.com/padamu1/Threadrove/releases/tag/v3.8.8">3.8.8 변경 내역과 다운로드 ↗</a>
 </article>
 </main>
 <footer><a href="https://github.com/padamu1/Threadrove">padamu1 / Threadrove</a><a href="https://github.com/padamu1/Threadrove/releases">버전별 변경 내역</a></footer>
