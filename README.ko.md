@@ -4,13 +4,21 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/threadrove-cli-skill-3.9.0.zip) · [3.9.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.9.0) · [SHA-256](releases/v3.9.0/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/threadrove-cli-skill-3.9.1.zip) · [3.9.1 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.9.1) · [SHA-256](releases/v3.9.1/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.9.0** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-x64.zip)
+**macOS 3.9.1** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-mac-x64.zip)
 
 Windows에서는 설치 파일이나 포터블 ZIP을, Mac에서는 칩에 맞는 DMG 또는 ZIP을 사용하세요. Mac 앱은 임시 서명되어 있으며 Apple 공증을 받지 않았습니다. 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
-## 3.9.0에서 달라진 점
+## 3.9.1에서 달라진 점
+
+- 업데이트 후 처음 실행하면 이전에 작성한 보고서 지침이 삭제됩니다. 필요한 내용은 업데이트 전에 복사하세요. 설정 → 요청별 보고서 스킬에 새 지침을 저장하면 다음 보고서부터 기본 지침을 대체합니다.
+- 일반 대화와 목표 모드 모두 결론을 먼저 보여 줍니다. 목표 진행률, 실행한 명령의 결과와 사용자 확인 항목을 구분하고, 변경 전후 수치는 같은 척도의 막대로 비교합니다.
+- 기존 보고서도 저장된 내용을 바탕으로 핵심을 카드에 표시합니다. 긴 설명과 검증 근거는 앱과 다운로드한 HTML에서 펼쳐 볼 수 있습니다. 저장된 보고서 원본은 유지됩니다.
+
+![목표 진행률과 자동 저장 시간 비교를 보여 주는 보고서 예시](docs/media/report-ko-391.png)
+
+## 참여자 세션 공유
 
 - 같은 방이나 다른 방의 참여자와 AI 세션을 공유할 수 있습니다. 방 목록에서 공유 표시를 누르거나 참여자 카드에서 세션 ID와 연결된 역할을 확인하세요. 기존 참여자는 직접 연결하기 전까지 각자 세션을 사용합니다.
 - 참여자 카드에서 세션 변경 → ID 입력을 선택하면 이 컴퓨터에서 같은 작업 경로로 사용한 Claude Code 또는 Codex CLI 세션을 이어갈 수 있습니다. ACP는 재개를 지원하는 에이전트가 반환한 세션만 연결합니다.
@@ -75,11 +83,11 @@ macOS에서는 웹과 다른 앱에서 이미지를 붙여넣을 때 발생하�
 
 교차 검토자는 작성자의 결론을 검토용 요약에서 받지 않고 변경 파일을 직접 확인합니다. 같은 빌드나 테스트 오류가 반복되면 경고하고, 반복 조건에 따라 자동 재확인을 중단합니다.
 
-보고서는 결론부터 읽고 아래로 스크롤하는 문서로 바뀌었습니다. 짧은 답은 텍스트로 끝나고, 긴 보고서는 필요한 곳마다 그림을 넣을 수 있습니다. **설정 → 요청별 보고서 스킬**에서 작성 지침을 바꿀 수 있습니다.
+보고서에서 결론과 주요 수치를 먼저 확인하고 검증 근거와 상세 내용을 펼쳐 보세요. **설정 → 요청별 보고서 스킬**에서 작성 지침을 바꿀 수 있습니다.
 
 ![저장 중 화면 멈춤을 조사한 작성자와 이전 저장 파일을 확인한 검토자의 대화](docs/media/room-ko-382.png)
 
-*Threadrove 2.8.0의 Windows 앱과 로컬 웹 화면입니다. 방, 대화, 문서는 사용 예시입니다.*
+*화면은 앱 버전에 따라 다를 수 있습니다. 방, 대화, 문서는 사용 예시입니다.*
 
 ## Slack 스레드에서 작업 맡기기
 
@@ -157,7 +165,7 @@ Unity 같은 외부 도구가 준비 중이면 Claude와 Codex 모두 재확인�
 | 메시지 예약하기 | 방에서 받을 참가자와 현지 시각을 정해 매일, 매주 선택한 요일 또는 지정한 날짜에 한 번 보낼 수 있습니다. 예약 시각에는 앱이 실행 중이어야 합니다. |
 | 파일 공유와 링크 열기 | 참가자는 프로젝트 폴더 밖의 파일도 첨부할 수 있습니다. 채팅과 보고서의 웹 링크를 누르면 기본 브라우저에서 열립니다. |
 | 인계한 작업 마치기 | 한 참가자에게 작업을 인계하면 받은 참가자가 결과를 직접 보고합니다. 방에 설정한 교차 검토, 여러 담당자의 결과를 합치는 통합 검증, 사용자가 요청한 최종 확인은 계속 진행합니다. |
-| 요청별 보고서 읽기 | **요청별 보고서 → 켬 · 방 매니저 모델 사용**을 선택하세요. 최종 답변 아래에 필요한 그림을 곁들인 문서가 표시됩니다. 기본값은 **끔**입니다. |
+| 요청별 보고서 읽기 | **요청별 보고서 → 켬 · 방 매니저 모델 사용**을 선택하세요. 최종 답변 아래에 요약과 그림이 표시됩니다. 기본값은 **끔**입니다. |
 | 외부 도구 연결하기 | MCP 서버는 Claude Code 또는 Codex CLI의 전역 설정에서 관리합니다. ACP 참가자는 해당 에이전트의 도구 설정을 사용합니다. 참가자는 사용 가능한 CLI와 Computer Use를 직접 활용하고, 모델을 바꿀 때도 방에서 이미 확인한 작업 내용을 이어받습니다. |
 | 같은 팀원 다시 쓰기 | 홈의 **참여자 스토어**에 프로필을 저장하고 다른 방에 초대합니다. 성격은 연결된 방에서 공유하고 역할은 방별로 지정합니다. |
 | 긴 대화 관리하기 | 방 설정의 **대화 압축**에서 AI 기본값을 쓰거나 토큰 기준을 고릅니다. **지금 압축**은 활성 Claude 세션에 적용됩니다. |

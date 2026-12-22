@@ -4,13 +4,21 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/threadrove-cli-skill-3.9.0.zip) · [What’s new in 3.9.0](https://github.com/padamu1/Threadrove/releases/tag/v3.9.0) · [SHA-256](releases/v3.9.0/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/threadrove-cli-skill-3.9.1.zip) · [What’s new in 3.9.1](https://github.com/padamu1/Threadrove/releases/tag/v3.9.1) · [SHA-256](releases/v3.9.1/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.9.0** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.0/Threadrove-3.9.0-mac-x64.zip)
+**macOS 3.9.1** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-## What’s new in 3.9.0
+## What’s new in 3.9.1
+
+- The first launch after updating removes your previous custom report instructions. Copy anything you need before updating. Save new instructions under Settings → Request report skill to replace the default guide for future reports.
+- Regular and goal mode reports lead with the conclusion. See goal progress, command results and user checks separately. Compare before and after values on the same scale.
+- Existing reports use their saved content to show key findings in cards. Expand long explanations and verification evidence in the app or a downloaded HTML file. Original reports stay intact.
+
+![Example report showing goal progress and autosave times before and after a change](docs/media/report-en-391.png)
+
+## Share a participant session
 
 - Share an AI session across roles in one room or across rooms. Select the shared badge in the room list or open a participant card to see the session ID and linked roles. Existing participants keep their own sessions until you connect them.
 - Choose Change session → Enter ID to resume a local Claude Code or Codex CLI session from the same project folder. ACP links require a session returned by an agent that supports resuming or loading it.
@@ -75,11 +83,11 @@ Attach documents to a conversation and refer to them in follow-ups. Threadrove i
 
 Independent reviewers can check changed files without seeing the author's conclusion in their review summary. Repeated identical build or test failures now trigger a warning and can stop automatic rechecks.
 
-Reports now read like scrolling documents. Short answers stay as text. Longer reports can include several diagrams next to the sections they explain. Customize the writing guide under **Settings → Request report skill**.
+Read the conclusion and key figures first, then expand the supporting evidence. Customize the guide under **Settings → Request report skill**.
 
 ![An author investigates an autosave freeze and a reviewer checks an older save file in the same room](docs/media/room-en-382.png)
 
-*Screenshots show Threadrove 2.8.0 on Windows and in the local browser interface. The room, conversation, and documents are examples.*
+*Screenshots may vary by app version. The room, conversation, and documents are examples.*
 
 ## Work in a Slack thread
 
@@ -157,7 +165,7 @@ When the manager asks, the assignment waits. A suggested reply appears in the em
 | Schedule a message | Choose a recipient and a local time in the room. Send daily, weekly on a chosen weekday, or once on a specific date. Keep the app running at the scheduled time. |
 | Share files and open links | Participants can attach files from outside the project folder. Web links in chats and reports open in your default browser. |
 | Finish a handoff | The participant who receives a one-to-one handoff can report the result directly. Configured cross-reviews, integration checks, and final checks you request still run. |
-| Read a report for one request | Set **Request report** to **On · Use room manager model**. A scrollable document appears below the final answer, with diagrams where useful. Reports are off by default. |
+| Read a report for one request | Set **Request report** to **On · Use room manager model**. A summary and available diagrams appear below the final answer. Reports are off by default. |
 | Connect external tools | Configure MCP servers in the global settings of Claude Code or Codex CLI. ACP participants use their agent’s tool settings. Participants can use available CLIs and Computer Use directly and carry findings from the room forward when switching models. |
 | Invite a participant to another room | Save their profile in the **Participant Store** on the home screen. Linked rooms share personality updates and keep their own roles. |
 | Manage a long conversation | Use the automatic compaction setting for each AI or choose a token threshold in room settings. Manual compaction is available for active Claude sessions. |
