@@ -13,7 +13,7 @@
 <meta property="og:description" content="Claude Code, Codex CLI, ACP 에이전트와 한 방에서 작업하세요. 구현을 맡기고 코드와 디자인을 각각 검토한 뒤, 같은 대화에서 결과를 확인할 수 있습니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://padamu1.github.io/Threadrove/ko/">
-<meta property="og:image" content="https://padamu1.github.io/Threadrove/room-ko.png?v=390">
+<meta property="og:image" content="https://padamu1.github.io/Threadrove/room-ko.png?v=391">
 <link rel="stylesheet" href="../style.css?v=388">
 <script type="application/ld+json">
 {
@@ -22,14 +22,14 @@
   "name": "Threadrove",
   "url": "https://padamu1.github.io/Threadrove/ko/",
   "description": "Claude Code, Codex CLI, ACP 에이전트와 한 방에서 작업하세요. 구현을 맡기고 코드와 디자인을 각각 검토한 뒤, 같은 대화에서 결과를 확인할 수 있습니다.",
-  "softwareVersion": "3.9.0",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": [
     "Windows",
     "macOS"
   ],
   "downloadUrl": "https://github.com/padamu1/Threadrove/releases/latest",
-  "screenshot": "https://padamu1.github.io/Threadrove/room-ko.png?v=390",
+  "screenshot": "https://padamu1.github.io/Threadrove/room-ko.png?v=391",
   "sameAs": "https://github.com/padamu1/Threadrove"
 }
 </script>
@@ -39,29 +39,29 @@
 <main>
 <section>
 <div>
-<small>v3.9.0 &nbsp; / &nbsp; Windows &nbsp; / &nbsp; macOS</small>
+<small>v3.9.1 &nbsp; / &nbsp; Windows &nbsp; / &nbsp; macOS</small>
 <h1>Threadrove</h1>
 <p>Claude Code, Codex CLI, ACP 에이전트와 한 방에서 작업하세요. 구현을 맡기고 코드와 디자인을 각각 검토한 뒤, 같은 대화에서 결과를 확인할 수 있습니다.</p>
 <a class="primary" href="https://github.com/padamu1/Threadrove/releases/latest">최신 버전 다운로드 ↓</a>
 <a href="https://github.com/padamu1/Threadrove/blob/main/README.ko.md">시작 가이드 ↗</a>
 </div>
-<a href="../room-ko.png?v=390"><img width="1180" height="800" src="../room-ko.png?v=390" alt="두 방에서 세 역할이 공유하는 AI 세션"></a>
+<a href="../room-ko.png?v=391"><img width="1180" height="1030" src="../room-ko.png?v=391" alt="목표 진행률과 자동 저장 시간 비교를 보여 주는 보고서 예시"></a>
 </section>
 <aside>
 <h2>“저장할 때 멈추는 문제를 고쳐 줘. 예전 파일도 열리는지 확인해 줘.”</h2>
 <p>사용할 CLI에 로그인하고 프로젝트 폴더를 선택하세요. 방에서 한 명에게는 저장 로직 수정을, 다른 한 명에게는 이전 버전의 파일을 읽는 코드 검토를 맡기세요. 같은 AI 서비스로 두 역할을 구성하거나 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 추가할 수도 있습니다.</p>
 </aside>
 <article>
-<h2>3.9.0에서 달라진 점</h2>
+<h2>3.9.1에서 달라진 점</h2>
 <dl>
-<div><dt>연결된 참여자</dt>
-<dd>같은 방이나 다른 방의 참여자와 AI 세션을 공유할 수 있습니다. 방 목록에서 공유 표시를 누르거나 참여자 카드에서 세션 ID와 연결된 역할을 확인하세요. 기존 참여자는 직접 연결하기 전까지 각자 세션을 사용합니다.</dd></div>
-<div><dt>세션 ID 입력</dt>
-<dd>참여자 카드에서 세션 변경 → ID 입력을 선택하면 이 컴퓨터에서 같은 작업 경로로 사용한 Claude Code 또는 Codex CLI 세션을 이어갈 수 있습니다. ACP는 재개를 지원하는 에이전트가 반환한 세션만 연결합니다.</dd></div>
-<div><dt>실행 순서와 맥락 공유</dt>
-<dd>같은 세션의 요청은 Threadrove 안에서 순서대로 실행합니다. 역할과 방 기록은 따로 유지되지만 AI가 기억하는 내용은 연결된 다른 방에 전달될 수 있습니다. 신뢰하는 방끼리만 연결하고 외부 앱에서 동시에 실행하지 마세요.</dd></div>
+<div><dt>업데이트 전 확인</dt>
+<dd>업데이트 후 처음 실행하면 이전에 작성한 보고서 지침이 삭제됩니다. 필요한 내용은 업데이트 전에 복사하세요. 설정 → 요청별 보고서 스킬에 새 지침을 저장하면 다음 보고서부터 기본 지침을 대체합니다.</dd></div>
+<div><dt>한눈에 보는 결과</dt>
+<dd>일반 대화와 목표 모드 모두 결론을 먼저 보여 줍니다. 목표 진행률, 실행한 명령의 결과와 사용자 확인 항목을 구분하고, 변경 전후 수치는 같은 척도의 막대로 비교합니다.</dd></div>
+<div><dt>기존 보고서와 HTML</dt>
+<dd>기존 보고서도 저장된 내용을 바탕으로 핵심을 카드에 표시합니다. 긴 설명과 검증 근거는 앱과 다운로드한 HTML에서 펼쳐 볼 수 있습니다. 저장된 보고서 원본은 유지됩니다.</dd></div>
 </dl>
-<a href="https://github.com/padamu1/Threadrove/releases/tag/v3.9.0">3.9.0 변경 내역과 다운로드 ↗</a>
+<a href="https://github.com/padamu1/Threadrove/releases/tag/v3.9.1">3.9.1 변경 내역과 다운로드 ↗</a>
 </article>
 </main>
 <footer><a href="https://github.com/padamu1/Threadrove">padamu1 / Threadrove</a><a href="https://github.com/padamu1/Threadrove/releases">버전별 변경 내역</a></footer>
