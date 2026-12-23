@@ -4,19 +4,22 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/threadrove-cli-skill-3.9.1.zip) · [What’s new in 3.9.1](https://github.com/padamu1/Threadrove/releases/tag/v3.9.1) · [SHA-256](releases/v3.9.1/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.9.2/Threadrove-3.9.2-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.2/Threadrove-3.9.2-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.2/threadrove-cli-skill-3.9.2.zip) · [What’s new in 3.9.2](https://github.com/padamu1/Threadrove/releases/tag/v3.9.2) · [SHA-256](releases/v3.9.2/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.9.1** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.1/Threadrove-3.9.1-mac-x64.zip)
+**macOS 3.9.2** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.2/Threadrove-3.9.2-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.2/Threadrove-3.9.2-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.2/Threadrove-3.9.2-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.2/Threadrove-3.9.2-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-## What’s new in 3.9.1
+## What’s new in 3.9.2
 
-- The first launch after updating removes your previous custom report instructions. Copy anything you need before updating. Save new instructions under Settings → Request report skill to replace the default guide for future reports.
-- Regular and goal mode reports lead with the conclusion. See goal progress, command results and user checks separately. Compare before and after values on the same scale.
-- Existing reports use their saved content to show key findings in cards. Expand long explanations and verification evidence in the app or a downloaded HTML file. Original reports stay intact.
+- Open **Browser** and start it to click, scroll, type, paste and switch tabs alongside chat. First-time setup requires Node.js 20+ and npm.
+- Hide the panel or visit another room while work continues. The browser stops 10 minutes after the last user action or participant tool use. An open preview or an automatic page refresh does not extend the timer.
+- Participants in this room can read the page from their next turn as soon as the browser starts. Approve each navigation, click, text entry or download. An approval prompt can take you back to the room.
+- Consecutive requests keep their order within a room. Mentions reach a busy participant first, and designs agreed on in chat can be saved automatically as references.
 
-![Example report showing goal progress and autosave times before and after a change](docs/media/report-en-391.png)
+![A reviewer’s click request and a test page next to the conversation](docs/media/browser-en-392.png)
+
+Updating directly from 3.9.0 or earlier resets custom report instructions once. Copy any instructions you need first. Instructions saved in 3.9.1 carry over.
 
 ## Share a participant session
 
@@ -75,7 +78,11 @@ Register a project room, Git repository, local base branch and scope in Settings
 
 ## Working with documents, browsers and reports
 
-Sign in once in the desktop room’s dedicated Chromium browser. Share the tab with one participant at a time, watch the live preview, and approve each action. The browser starts on demand and keeps a separate profile per room. First-time setup requires Node.js 20+ and npm. Stop sharing before entering passwords or verification codes.
+Select **Browser → Install Chromium and start** in a desktop room. One room can use up to two tabs at a time. Hiding the panel or leaving the room keeps the session active. Select **Stop** to end it. Closing the app or 10 minutes of inactivity also ends it. Each room has its own sign-in profile, excluded from backups.
+
+**Select Start privately before launch or Pause access before signing in.** Participants can send visible page content, screenshots and console errors to their AI providers while access is on. Detected password and verification code fields also pause access, but sites can use custom controls. Once it is safe to share the page, select **Allow participants** to restore access from the next turn.
+
+One participant at a time can use the browser. Read-only roles can only observe. Approval requests expire after 45 seconds. Approved files go to `Downloads/Threadrove` in your home directory. Pausing cannot reverse actions already taken.
 
 Threadrove limits oversized session events and saves a recovery copy alongside each room. On startup it can restore a missing or damaged file from a valid copy with the same room ID.
 
