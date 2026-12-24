@@ -4,13 +4,13 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.9.5/Threadrove-3.9.5-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.5/Threadrove-3.9.5-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.5/threadrove-cli-skill-3.9.5.zip) · [3.9.5 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.9.5) · [SHA-256](releases/v3.9.5/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.9.6/Threadrove-3.9.6-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.6/Threadrove-3.9.6-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.6/threadrove-cli-skill-3.9.6.zip) · [3.9.6 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.9.6) · [SHA-256](releases/v3.9.6/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.9.5** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.5/Threadrove-3.9.5-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.5/Threadrove-3.9.5-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.5/Threadrove-3.9.5-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.5/Threadrove-3.9.5-mac-x64.zip)
+**macOS 3.9.6** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.6/Threadrove-3.9.6-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.6/Threadrove-3.9.6-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.6/Threadrove-3.9.6-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.6/Threadrove-3.9.6-mac-x64.zip)
 
 Windows에서는 설치 파일이나 포터블 ZIP을, Mac에서는 칩에 맞는 DMG 또는 ZIP을 사용하세요. Mac 앱은 임시 서명되어 있으며 Apple 공증을 받지 않았습니다. 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
-## 3.9.5에서 달라진 점
+## 3.9.6에서 달라진 점
 
 **방 설정 → 요청별 보고서 → 켬 · 방 매니저 모델 사용**을 선택하세요. 일반 요청과 목표 작업이 끝나면 참가자의 답변 아래에 보고서가 나타납니다.
 
