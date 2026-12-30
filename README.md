@@ -4,21 +4,22 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.9.8/Threadrove-3.9.8-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.8/Threadrove-3.9.8-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.8/threadrove-cli-skill-3.9.8.zip) · [What’s new in 3.9.8](https://github.com/padamu1/Threadrove/releases/tag/v3.9.8) · [SHA-256](releases/v3.9.8/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/threadrove-cli-skill-3.9.9.zip) · [What’s new in 3.9.9](https://github.com/padamu1/Threadrove/releases/tag/v3.9.9) · [SHA-256](releases/v3.9.9/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.9.8** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.8/Threadrove-3.9.8-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.8/Threadrove-3.9.8-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.8/Threadrove-3.9.8-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.8/Threadrove-3.9.8-mac-x64.zip)
+**macOS 3.9.9** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-## What’s new in 3.9.8
+## What’s new in 3.9.9
 
-Set **Request report** to **On · Use room manager model** in room settings. The report appears below the participant’s reply in regular conversations and Goal mode.
+In room settings, set **Request report** to **On · Use room manager model**. Reports appear below the participant’s reply in regular conversations and Goal mode.
 
-- For a performance change, compare the before and after measurements. For a review, find the exact cells that need attention. A quick factual question can get a one-line answer.
-- Filter the next steps by role. Shared warnings and step numbers stay visible. When a goal finishes, see what needs your input and what can wait.
-- Read the report in chat. Use **Download report** only when you want an HTML copy, which includes every row and role.
+- **See the result and the demo together.** The manager can select up to three screenshots, videos or files shared by participants for this request. A screenshot can show the result while a clip shows how to reproduce it.
+- **Get a visual explanation without a screenshot.** Threadrove can draw the available choices or show where a transfer stopped. Each drawing based on the conversation carries an **Illustration** label.
 
-![An example report comparing initial image requests and average load time for a mobile catalog](docs/media/report-en-393.png)
+In the example below, the only copy of a photo is still on the phone. The upload will retry when the phone reconnects, so keep the original until the photo appears in the cloud.
+
+![A report shows that a photo is queued for upload and advises keeping the original on the phone](docs/media/report-en-399.png)
 
 If you haven’t customized your report instructions, the new default guide applies automatically after the update. Custom instructions saved in 3.9.1 or later carry over. To switch back to the default guide, open **Settings → Request report skill**, select **Restore default skill** and save. If you upgrade directly from 3.9.0 or earlier, copy any instructions you need before the one-time reset.
 
@@ -94,6 +95,8 @@ Attach documents to a conversation and refer to them in follow-ups. Threadrove i
 Independent reviewers can check changed files without seeing the author's conclusion in their review summary. Repeated identical build or test failures now trigger a warning and can stop automatic rechecks.
 
 ### Reading a report
+
+Click an image or illustration to enlarge it. In the desktop app, you can also play a demo from the report. **Download report** saves an HTML copy with illustrations and loaded image previews. Save original files and videos separately from the room.
 
 In the sample below, the manager calls out two overbooked classes and lists the extra seats to request. Select **Issues and checks** to focus on the affected rows. Select it again to restore the full table.
 

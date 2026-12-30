@@ -4,21 +4,22 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.9.8/Threadrove-3.9.8-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.8/Threadrove-3.9.8-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.8/threadrove-cli-skill-3.9.8.zip) · [3.9.8 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.9.8) · [SHA-256](releases/v3.9.8/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/threadrove-cli-skill-3.9.9.zip) · [3.9.9 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.9.9) · [SHA-256](releases/v3.9.9/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.9.8** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.8/Threadrove-3.9.8-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.8/Threadrove-3.9.8-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.8/Threadrove-3.9.8-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.8/Threadrove-3.9.8-mac-x64.zip)
+**macOS 3.9.9** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-x64.zip)
 
 Windows에서는 설치 파일이나 포터블 ZIP을, Mac에서는 칩에 맞는 DMG 또는 ZIP을 사용하세요. Mac 앱은 임시 서명되어 있으며 Apple 공증을 받지 않았습니다. 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
-## 3.9.8에서 달라진 점
+## 3.9.9에서 달라진 점
 
-**방 설정 → 요청별 보고서 → 켬 · 방 매니저 모델 사용**을 선택하세요. 일반 요청과 목표 작업이 끝나면 참가자의 답변 아래에 보고서가 나타납니다.
+**방 설정 → 요청별 보고서 → 켬 · 방 매니저 모델 사용**을 선택하세요. 일반 요청과 목표 달성 모드 모두 참가자의 답변 아래에서 보고서를 읽을 수 있습니다.
 
-- 성능이 달라졌다면 전후 수치를 비교하고, 명단을 검토했다면 문제가 있는 셀을 짚어 줍니다. 간단한 질문에는 한 문장으로 답할 수 있습니다.
-- 역할을 선택하면 공통 주의 사항과 원래 단계 번호를 유지하면서 해당 담당자의 할 일만 볼 수 있습니다. 목표 작업이 끝나면 사용자에게 확인을 요청할 일과 추후 확인할 일을 구분합니다.
-- 채팅방에서 바로 읽고, 별도 파일이 필요할 때만 **보고서 다운로드**를 누르세요. 모든 행과 담당자의 단계가 HTML 파일 하나에 담깁니다.
+- **화면과 시연을 함께 보세요.** 방 매니저가 이번 요청에서 참가자가 공유한 스크린샷, 영상, 파일 중 필요한 자료를 최대 3개까지 고릅니다. 화면과 조작 과정을 한 보고서에서 볼 수 있습니다.
+- **첨부 없이도 그림으로 확인하세요.** 선택할 수 있는 항목이나 전송이 멈춘 지점을 그림으로 보여 줍니다. 앱이 대화 내용을 바탕으로 그린 그림에는 **설명용 예시**가 표시됩니다.
 
-![가상 전시 도록에서 이미지 요청 수와 평균 표시 시간을 비교하는 채팅방 보고서](docs/media/report-ko-393.png)
+아래 가상 사례에서는 사진이 아직 휴대폰에만 남아 있습니다. 연결이 돌아오면 전송이 재개되므로 클라우드에 사진이 보일 때까지 원본을 보관하세요.
+
+![사진 백업이 멈춘 지점과 원본 보관 안내를 보여 주는 채팅방 보고서](docs/media/report-ko-399.png)
 
 보고서 지침을 직접 작성하지 않았다면 업데이트 후 새 기본 지침이 자동으로 적용됩니다. 3.9.1 이상에서 직접 저장한 지침은 유지됩니다. 이 경우 새 기본 지침을 쓰려면 **설정 → 요청별 보고서 스킬 → 기본 스킬 복원**을 누르고 저장하세요. 3.9.0 이하에서 바로 업데이트하면 기존 지침이 한 번 초기화되므로 필요한 내용은 미리 복사하세요.
 
@@ -94,6 +95,8 @@ macOS에서는 웹과 다른 앱에서 이미지를 붙여넣을 때 발생하�
 교차 검토자는 작성자의 결론을 검토용 요약에서 받지 않고 변경 파일을 직접 확인합니다. 같은 빌드나 테스트 오류가 반복되면 경고하고, 반복 조건에 따라 자동 재확인을 중단합니다.
 
 ### 보고서 읽기
+
+이미지와 설명 그림은 클릭해 확대하세요. 데스크톱 앱에서는 보고서에서 시연 영상을 재생할 수 있습니다. **보고서 다운로드**로 저장한 HTML에는 설명 그림과 불러온 이미지 미리보기가 담깁니다. 원본 파일과 영상은 채팅방에서 따로 저장하세요.
 
 가상 강좌 명단을 검토한 예시입니다. 정원을 넘은 두 강좌와 추가로 필요한 좌석 수를 확인할 수 있습니다. **문제·확인만 보기**를 누르면 해당 행만 남고, 다시 누르면 전체 표로 돌아옵니다.
 
