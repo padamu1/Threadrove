@@ -4,22 +4,22 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/threadrove-cli-skill-3.9.9.zip) · [What’s new in 3.9.9](https://github.com/padamu1/Threadrove/releases/tag/v3.9.9) · [SHA-256](releases/v3.9.9/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/threadrove-cli-skill-3.10.0.zip) · [What’s new in 3.10.0](https://github.com/padamu1/Threadrove/releases/tag/v3.10.0) · [SHA-256](releases/v3.10.0/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.9.9** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-x64.zip)
+**macOS 3.10.0** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-## What’s new in 3.9.9
+## What’s new in 3.10.0
 
-In room settings, set **Request report** to **On · Use room manager model**. Reports appear below the participant’s reply in regular conversations and Goal mode.
+**Review each participant’s work as soon as it’s ready.** If one participant updates the order screen and another changes the notification code, the design reviewer checks the screen and the code validator checks the notification logic. Feedback goes back to the participant responsible for each change.
 
-- **See the result and the demo together.** The manager can select up to three screenshots, videos or files shared by participants for this request. A screenshot can show the result while a clip shows how to reproduce it.
-- **Get a visual explanation without a screenshot.** Threadrove can draw the available choices or show where a transfer stopped. Each drawing based on the conversation carries an **Illustration** label.
+- **The same finding stops retries on its third occurrence.** The participant explains what they tried, what remains unresolved and what to check next. The issue stays open while independent work continues.
+- **Turn on Request report** in room settings and choose **On · Use room manager model**. The report includes the participant’s explanation with the relevant finding. When a workflow changes, switch between scenarios to compare the steps and outcomes.
 
-In the example below, the only copy of a photo is still on the phone. The upload will retry when the phone reconnects, so keep the original until the photo appears in the cloud.
+In this test order, the label printer failed after the customer received an alert. Retrying the whole order sent a duplicate. Retrying just the print job kept the alert count at one.
 
-![A report shows that a photo is queued for upload and advises keeping the original on the phone](docs/media/report-en-399.png)
+![When printing fails, retrying the entire order sends two alerts. Retrying only the print job sends one.](docs/media/report-en-3100.png)
 
 If you haven’t customized your report instructions, the new default guide applies automatically after the update. Custom instructions saved in 3.9.1 or later carry over. To switch back to the default guide, open **Settings → Request report skill**, select **Restore default skill** and save. If you upgrade directly from 3.9.0 or earlier, copy any instructions you need before the one-time reset.
 
@@ -63,7 +63,7 @@ Expand the terminal to inspect output or collapse it to keep chatting while a co
 
 **Keep the conversation open while you manage the room.** Switch between participants, room settings and storage in the sidebar. Change a model or effort level on a participant’s card. In **Storage**, search for a name or path such as `memory/save-format.md`. Drag the divider to resize the sidebar or double-click it to reset the width.
 
-**Give each reviewer a specific check.** Art validation, design review and code validation run in separate sessions. Set shared instructions for the manager and validators, then add instructions for each role. For a new save screen, ask the design reviewer to check whether the status is legible and the code validator to open an older save. You can also require a choice between two concepts before new graphics work begins.
+**Enable the reviewers you need in Room Settings → Review.** The art validator can suggest concepts before work starts and compare a finished image with the brief. The design reviewer checks layout and readability. The code validator checks the participant’s file excerpts and test results. Reviewers use the supplied evidence. For a compatibility check, ask the participant to open an older save and provide the result for review.
 
 **Reuse a team.** In **Manual setup**, choose profiles from the **Participant Store** or restore a backup into a new room. Profiles can include a default role, standing instructions and assignment keywords.
 
@@ -71,7 +71,9 @@ On macOS, pasting images from websites and other apps is more reliable. On Windo
 
 ### Set limits for work and review
 
-- **Room Settings → Review** lets you set the number of review rounds or choose **Until all pass**. Code reviewers record evidence for each requirement and recheck previously passed items after a fix.
+- **Maximum requests per participant task** counts the first check. The default for new rooms is two requests per validator. A saved setting of two retries appears as three requests. One participant’s checks leave everyone else’s allowance intact.
+- Even with **Until all pass** enabled for code, the third identical finding stops that review. Unchanged evidence skips another request. A lower cap, economy mode or the room’s turn limit can stop reviews earlier.
+- A participant’s **Review follow-up** does not start another review. If the room runs out of turns or an ACP connection cannot disable tools, the original reply shows the status without an extra participant call.
 - **Room Settings → General → Unlimited turns** lets participants continue until the work finishes or you stop it. Review limits still apply. Usage and costs may increase.
 
 ### Route external requests to a project
@@ -95,6 +97,8 @@ Attach documents to a conversation and refer to them in follow-ups. Threadrove i
 Independent reviewers can check changed files without seeing the author's conclusion in their review summary. Repeated identical build or test failures now trigger a warning and can stop automatic rechecks.
 
 ### Reading a report
+
+Reports can include up to three screenshots, videos or files shared for the request. In a comparison, use the buttons above the paths to switch scenarios. The downloaded HTML includes all scenarios.
 
 Click an image or illustration to enlarge it. In the desktop app, you can also play a demo from the report. **Download report** saves an HTML copy with illustrations and loaded image previews. Save original files and videos separately from the room.
 

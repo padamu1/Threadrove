@@ -4,22 +4,22 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/threadrove-cli-skill-3.9.9.zip) · [3.9.9 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.9.9) · [SHA-256](releases/v3.9.9/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/threadrove-cli-skill-3.10.0.zip) · [3.10.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.10.0) · [SHA-256](releases/v3.10.0/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.9.9** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.9.9/Threadrove-3.9.9-mac-x64.zip)
+**macOS 3.10.0** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-x64.zip)
 
 Windows에서는 설치 파일이나 포터블 ZIP을, Mac에서는 칩에 맞는 DMG 또는 ZIP을 사용하세요. Mac 앱은 임시 서명되어 있으며 Apple 공증을 받지 않았습니다. 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
-## 3.9.9에서 달라진 점
+## 3.10.0에서 달라진 점
 
-**방 설정 → 요청별 보고서 → 켬 · 방 매니저 모델 사용**을 선택하세요. 일반 요청과 목표 달성 모드 모두 참가자의 답변 아래에서 보고서를 읽을 수 있습니다.
+**참가자가 작업을 마치면 담당 결과를 바로 검증합니다.** 예를 들어 한 사람이 주문 화면을, 다른 사람이 알림 코드를 바꾸면 디자인 리뷰어는 화면을, 코드 검증기는 알림 코드를 확인합니다. 수정 의견은 각 작업을 맡은 참가자에게 돌아갑니다.
 
-- **화면과 시연을 함께 보세요.** 방 매니저가 이번 요청에서 참가자가 공유한 스크린샷, 영상, 파일 중 필요한 자료를 최대 3개까지 고릅니다. 화면과 조작 과정을 한 보고서에서 볼 수 있습니다.
-- **첨부 없이도 그림으로 확인하세요.** 선택할 수 있는 항목이나 전송이 멈춘 지점을 그림으로 보여 줍니다. 앱이 대화 내용을 바탕으로 그린 그림에는 **설명용 예시**가 표시됩니다.
+- **같은 지적이 세 번 나오면** 해당 작업의 재검증을 멈춥니다. 담당자는 시도한 내용과 남은 문제, 다음에 확인할 사항을 채팅에 보고합니다. 미해결 항목은 그대로 두고 다른 작업을 계속합니다.
+- **방 설정 → 요청별 보고서 → 켬 · 방 매니저 모델 사용**을 선택하면 담당자의 설명이 관련 결과에 함께 담깁니다. 절차가 달라진 경우에는 상황을 선택해 변경 전후의 흐름과 결과를 비교할 수 있습니다.
 
-아래 가상 사례에서는 사진이 아직 휴대폰에만 남아 있습니다. 연결이 돌아오면 전송이 재개되므로 클라우드에 사진이 보일 때까지 원본을 보관하세요.
+가상 주문 예시에서 라벨 인쇄만 실패했습니다. 주문 전체를 재시도하면 고객이 알림을 두 번 받습니다. 인쇄만 다시 하면 알림은 한 번만 갑니다.
 
-![사진 백업이 멈춘 지점과 원본 보관 안내를 보여 주는 채팅방 보고서](docs/media/report-ko-399.png)
+![인쇄 실패 시 주문 전체를 재시도하면 알림 2건, 인쇄만 재시도하면 알림 1건이 발송되는 보고서](docs/media/report-ko-3100.png)
 
 보고서 지침을 직접 작성하지 않았다면 업데이트 후 새 기본 지침이 자동으로 적용됩니다. 3.9.1 이상에서 직접 저장한 지침은 유지됩니다. 이 경우 새 기본 지침을 쓰려면 **설정 → 요청별 보고서 스킬 → 기본 스킬 복원**을 누르고 저장하세요. 3.9.0 이하에서 바로 업데이트하면 기존 지침이 한 번 초기화되므로 필요한 내용은 미리 복사하세요.
 
@@ -63,7 +63,7 @@ Windows에서는 설치 파일이나 포터블 ZIP을, Mac에서는 칩에 맞�
 
 **대화를 보면서 방을 관리하세요.** 사이드바에서 참여자, 방 설정, 저장소를 오갈 수 있습니다. 참여자 카드에서 모델과 노력 수준을 바꾸고, **저장소**에서 `memory/save-format.md`처럼 문서 이름이나 경로로 검색하세요. 경계선을 드래그하면 너비가 바뀌고 두 번 클릭하면 기본 너비로 돌아옵니다.
 
-**역할마다 확인할 항목을 지정하세요.** 아트 검증, 디자인 리뷰, 코드 검증은 각각 별도 세션에서 진행됩니다. 매니저와 검증기에 공통 지침을 설정하고 역할별 지침을 추가하세요. 예를 들어 저장 화면을 바꿀 때 디자인 리뷰어에게는 저장 상태가 잘 보이는지, 코드 검증기에는 예전 저장 파일이 열리는지 확인하도록 맡길 수 있습니다. 새 그래픽을 만들기 전에 두 시안 중 하나를 직접 고르도록 설정할 수도 있습니다.
+**방 설정 → 검증**에서 사용할 검증기를 켜세요. 아트 검증기는 새 작업의 시안 선택을 돕고 완성 이미지를 제작 기준과 대조합니다. 디자인 리뷰어는 화면의 배치와 가독성을, 코드 검증기는 담당자가 바꾼 파일 발췌와 검사 결과를 확인합니다. 결과 검증에는 도구를 사용하지 않습니다. 예전 저장 파일이 열리는지 확인할 때는 참가자가 직접 실행한 뒤 그 결과를 검증기에 전달합니다.
 
 **기존 팀으로 새 방을 만드세요.** **수동으로 만들기**에서 **참여자 스토어**의 프로필을 선택하거나 백업을 새 방으로 복원할 수 있습니다. 프로필에는 기본 역할과 고정 지침, 배정 키워드를 함께 저장할 수 있습니다.
 
@@ -71,7 +71,9 @@ macOS에서는 웹과 다른 앱에서 이미지를 붙여넣을 때 발생하�
 
 ### 발언 수와 검증 횟수 정하기
 
-- **방 설정 → 검증**에서 리뷰 횟수를 정하거나 **전체 통과까지**를 선택하세요. 코드 리뷰어는 요구 사항별로 판정과 근거를 기록하고 수정 후에는 이미 통과한 항목도 다시 확인합니다.
+- **참가자 작업별 최대 검증 요청 횟수**는 검증기마다 따로 셉니다. 첫 요청을 포함해 새 방은 기본 2회입니다. 기존 방에서 재시도 2회로 저장했다면 최대 3회로 표시됩니다. 한 참가자가 한도를 다 써도 다른 참가자의 횟수는 그대로입니다.
+- 코드 검증기를 **전체 통과까지**로 설정해도 같은 문제가 세 번 나오면 해당 재검증을 중단합니다. 근거가 바뀌지 않으면 다시 요청하지 않습니다. 검증 요청 한도와 절약 모드, 방 전체의 발언 한도가 우선합니다.
+- 담당자의 **검증 결과 보고**는 추가 검증을 시작하지 않습니다. 발언 한도가 소진됐거나 도구 사용을 차단할 수 없는 ACP 연결에서는 원래 답변에 검증 상태만 남깁니다.
 - **방 설정 → 일반 → 발언 수 무제한**을 켜면 작업이 끝나거나 직접 중지할 때까지 발언이 이어질 수 있습니다. 리뷰 횟수는 별도로 적용되며 사용량과 비용이 늘어날 수 있습니다.
 
 ### 외부 요청을 프로젝트에 배정하기
@@ -95,6 +97,8 @@ macOS에서는 웹과 다른 앱에서 이미지를 붙여넣을 때 발생하�
 교차 검토자는 작성자의 결론을 검토용 요약에서 받지 않고 변경 파일을 직접 확인합니다. 같은 빌드나 테스트 오류가 반복되면 경고하고, 반복 조건에 따라 자동 재확인을 중단합니다.
 
 ### 보고서 읽기
+
+참가자가 공유한 화면, 영상, 파일 중 최대 3개를 한 보고서에서 볼 수 있습니다. 상황별 비교에서는 위쪽 버튼으로 조건을 바꾸세요. 내려받은 HTML에는 모든 조건의 결과가 담깁니다.
 
 이미지와 설명 그림은 클릭해 확대하세요. 데스크톱 앱에서는 보고서에서 시연 영상을 재생할 수 있습니다. **보고서 다운로드**로 저장한 HTML에는 설명 그림과 불러온 이미지 미리보기가 담깁니다. 원본 파일과 영상은 채팅방에서 따로 저장하세요.
 
