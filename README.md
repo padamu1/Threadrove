@@ -4,17 +4,18 @@
 
 Threadrove connects Claude Code, Codex CLI, and agents that support Agent Client Protocol (ACP) v1 to one project room on Windows and macOS. Ask an author to fix a problem and a reviewer to check that existing behavior still works. Their findings appear in the same conversation. Both roles can use the same AI service.
 
-**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/threadrove-cli-skill-3.10.0.zip) · [What’s new in 3.10.0](https://github.com/padamu1/Threadrove/releases/tag/v3.10.0) · [SHA-256](releases/v3.10.0/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 installer](https://github.com/padamu1/Threadrove/releases/download/v3.10.1/Threadrove-3.10.1-win-x64-setup.exe)** · [Portable ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.1/Threadrove-3.10.1-win-x64.zip) · [CLI skill ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.1/threadrove-cli-skill-3.10.1.zip) · [What’s new in 3.10.1](https://github.com/padamu1/Threadrove/releases/tag/v3.10.1) · [SHA-256](releases/v3.10.1/SHA256SUMS) · [All releases](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.10.0** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-x64.zip)
+**macOS 3.10.1** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.10.1/Threadrove-3.10.1-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.1/Threadrove-3.10.1-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.10.1/Threadrove-3.10.1-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.1/Threadrove-3.10.1-mac-x64.zip)
 
 Choose the installer or portable ZIP for Windows, or the DMG or ZIP for your Mac chip. Mac builds are ad-hoc signed and not notarized. Install and sign in to each AI service’s CLI. [Claude Code setup](https://code.claude.com/docs/en/overview) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
-## What’s new in 3.10.0
+## What’s new in 3.10.1
 
-**Review each participant’s work as soon as it’s ready.** If one participant updates the order screen and another changes the notification code, the design reviewer checks the screen and the code validator checks the notification logic. Feedback goes back to the participant responsible for each change.
+**Each reviewer counts findings separately for each participant’s task.** Suppose a reviewer flags a misplaced button and clipped text on an order screen. Fixing the button preserves the count for clipped text. On the third occurrence, the review stops and the issue stays open. Another participant can keep working on notifications.
 
-- **The same finding stops retries on its third occurrence.** The participant explains what they tried, what remains unresolved and what to check next. The issue stays open while independent work continues.
+- **When the room runs out of turns**, Claude and Codex participants can still explain what they tried and what to check next. This takes one extra call without tools and may increase usage.
+- **When participants split code and design work**, reviews follow the assignments and the files each participant changed. As the goal and review status change, chat keeps the latest messages in view or holds your place if you scrolled back.
 - **Turn on Request report** in room settings and choose **On · Use room manager model**. The report includes the participant’s explanation with the relevant finding. When a workflow changes, switch between scenarios to compare the steps and outcomes.
 
 In this test order, the label printer failed after the customer received an alert. Retrying the whole order sent a duplicate. Retrying just the print job kept the alert count at one.
@@ -72,8 +73,8 @@ On macOS, pasting images from websites and other apps is more reliable. On Windo
 ### Set limits for work and review
 
 - **Maximum requests per participant task** counts the first check. The default for new rooms is two requests per validator. A saved setting of two retries appears as three requests. One participant’s checks leave everyone else’s allowance intact.
-- Even with **Until all pass** enabled for code, the third identical finding stops that review. Unchanged evidence skips another request. A lower cap, economy mode or the room’s turn limit can stop reviews earlier.
-- A participant’s **Review follow-up** does not start another review. If the room runs out of turns or an ACP connection cannot disable tools, the original reply shows the status without an extra participant call.
+- To allow a third check, choose **at least three requests** or select **Until all pass** for code. The third occurrence of a finding stops that review even if other findings change. Unchanged evidence, economy mode or the room’s turn limit can stop reviews earlier.
+- A fix and a recheck need two turns. If fewer remain, the participant can report what is unresolved. A **Review follow-up** from Claude or Codex uses one extra call outside the room’s turn limit. It cannot use tools, start new work or trigger another review. ACP shows the status on the original reply.
 - **Room Settings → General → Unlimited turns** lets participants continue until the work finishes or you stop it. Review limits still apply. Usage and costs may increase.
 
 ### Route external requests to a project

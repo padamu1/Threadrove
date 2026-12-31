@@ -4,17 +4,18 @@
 
 Threadrove는 Windows와 macOS에서 Claude Code, Codex CLI와 Agent Client Protocol(ACP) v1을 지원하는 에이전트를 같은 프로젝트 채팅방에 연결합니다. 작성자에게 수정을 맡기고 검토자에게 기존 동작을 확인해 달라고 하면, 작업 내용과 검토 결과를 한 대화에서 볼 수 있습니다. 한 서비스만 사용해도 두 역할을 나눌 수 있습니다.
 
-**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/threadrove-cli-skill-3.10.0.zip) · [3.10.0 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.10.0) · [SHA-256](releases/v3.10.0/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
+**[Windows x64 설치 파일](https://github.com/padamu1/Threadrove/releases/download/v3.10.1/Threadrove-3.10.1-win-x64-setup.exe)** · [포터블 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.1/Threadrove-3.10.1-win-x64.zip) · [CLI 스킬 ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.1/threadrove-cli-skill-3.10.1.zip) · [3.10.1 변경 내역](https://github.com/padamu1/Threadrove/releases/tag/v3.10.1) · [SHA-256](releases/v3.10.1/SHA256SUMS) · [전체 릴리스](https://github.com/padamu1/Threadrove/releases)
 
-**macOS 3.10.0** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.0/Threadrove-3.10.0-mac-x64.zip)
+**macOS 3.10.1** · [Mac Apple Silicon DMG](https://github.com/padamu1/Threadrove/releases/download/v3.10.1/Threadrove-3.10.1-mac-arm64.dmg) · [Mac Apple Silicon ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.1/Threadrove-3.10.1-mac-arm64.zip) · [Mac Intel DMG](https://github.com/padamu1/Threadrove/releases/download/v3.10.1/Threadrove-3.10.1-mac-x64.dmg) · [Mac Intel ZIP](https://github.com/padamu1/Threadrove/releases/download/v3.10.1/Threadrove-3.10.1-mac-x64.zip)
 
 Windows에서는 설치 파일이나 포터블 ZIP을, Mac에서는 칩에 맞는 DMG 또는 ZIP을 사용하세요. Mac 앱은 임시 서명되어 있으며 Apple 공증을 받지 않았습니다. 사용할 AI의 CLI를 설치한 뒤 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/overview) · [Codex CLI 설치 안내](https://developers.openai.com/codex/cli/)
 
-## 3.10.0에서 달라진 점
+## 3.10.1에서 달라진 점
 
-**참가자가 작업을 마치면 담당 결과를 바로 검증합니다.** 예를 들어 한 사람이 주문 화면을, 다른 사람이 알림 코드를 바꾸면 디자인 리뷰어는 화면을, 코드 검증기는 알림 코드를 확인합니다. 수정 의견은 각 작업을 맡은 참가자에게 돌아갑니다.
+**검증기는 담당자와 작업별로 지적 횟수를 셉니다.** 예를 들어 주문 화면에서 버튼 위치와 글자 잘림을 함께 지적받고 버튼 위치만 고쳤다면, 글자 잘림의 지적 횟수는 유지됩니다. 세 번째 지적에서 해당 재검증을 멈추고 문제를 미해결로 남깁니다. 다른 참가자는 알림 코드 작업을 이어갈 수 있습니다.
 
-- **같은 지적이 세 번 나오면** 해당 작업의 재검증을 멈춥니다. 담당자는 시도한 내용과 남은 문제, 다음에 확인할 사항을 채팅에 보고합니다. 미해결 항목은 그대로 두고 다른 작업을 계속합니다.
+- **방의 발언 한도에 도달해도** Claude와 Codex 담당자는 시도한 내용과 다음 확인 사항을 보고할 수 있습니다. 이때 도구 없이 한 번 더 호출하므로 사용량이 늘 수 있습니다.
+- **코드와 화면을 나눠 작업하면** 각 검증기가 담당자의 작업 범위와 실제 변경 파일을 기준으로 검토합니다. 목표와 검증 상태가 바뀌어도 최신 대화를 따라가며, 이전 대화를 읽고 있으면 그 위치를 유지합니다.
 - **방 설정 → 요청별 보고서 → 켬 · 방 매니저 모델 사용**을 선택하면 담당자의 설명이 관련 결과에 함께 담깁니다. 절차가 달라진 경우에는 상황을 선택해 변경 전후의 흐름과 결과를 비교할 수 있습니다.
 
 가상 주문 예시에서 라벨 인쇄만 실패했습니다. 주문 전체를 재시도하면 고객이 알림을 두 번 받습니다. 인쇄만 다시 하면 알림은 한 번만 갑니다.
@@ -72,8 +73,8 @@ macOS에서는 웹과 다른 앱에서 이미지를 붙여넣을 때 발생하�
 ### 발언 수와 검증 횟수 정하기
 
 - **참가자 작업별 최대 검증 요청 횟수**는 검증기마다 따로 셉니다. 첫 요청을 포함해 새 방은 기본 2회입니다. 기존 방에서 재시도 2회로 저장했다면 최대 3회로 표시됩니다. 한 참가자가 한도를 다 써도 다른 참가자의 횟수는 그대로입니다.
-- 코드 검증기를 **전체 통과까지**로 설정해도 같은 문제가 세 번 나오면 해당 재검증을 중단합니다. 근거가 바뀌지 않으면 다시 요청하지 않습니다. 검증 요청 한도와 절약 모드, 방 전체의 발언 한도가 우선합니다.
-- 담당자의 **검증 결과 보고**는 추가 검증을 시작하지 않습니다. 발언 한도가 소진됐거나 도구 사용을 차단할 수 없는 ACP 연결에서는 원래 답변에 검증 상태만 남깁니다.
+- 세 번째 검증까지 허용하려면 최대 횟수를 **3회 이상**으로 설정하거나 코드 검증기의 **전체 통과까지**를 선택하세요. 다른 지적이 추가되거나 해결돼도 같은 항목을 세 번 지적하면 해당 재검증을 중단합니다. 근거가 바뀌지 않으면 다시 요청하지 않습니다. 절약 모드와 방 전체의 발언 한도에 따라 더 일찍 멈출 수 있습니다.
+- 수정과 재검증에는 발언 두 번이 필요합니다. 남은 횟수가 부족하면 담당자가 미해결 내용을 보고합니다. Claude와 Codex의 **검증 결과 보고**는 방 발언 한도와 별도로 도구 없이 한 번 호출하며, 추가 작업이나 검증을 시작하지 않습니다. 도구 사용을 차단할 수 없는 ACP 연결에서는 원래 답변에 검증 상태만 남깁니다.
 - **방 설정 → 일반 → 발언 수 무제한**을 켜면 작업이 끝나거나 직접 중지할 때까지 발언이 이어질 수 있습니다. 리뷰 횟수는 별도로 적용되며 사용량과 비용이 늘어날 수 있습니다.
 
 ### 외부 요청을 프로젝트에 배정하기
