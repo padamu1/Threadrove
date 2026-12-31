@@ -4,32 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Threadrove – AI coding workspace for Claude Code and Codex CLI</title>
-<meta name="description" content="Work with Claude Code, Codex CLI and ACP agents in one project room. See screenshots, demos and illustrated explanations in a single report.">
+<meta name="description" content="Work with Claude Code, Codex CLI and ACP agents in one project room. Feedback goes to each task owner. Visual reports show what changed and what still needs attention.">
 <link rel="canonical" href="https://padamu1.github.io/Threadrove/">
 <link rel="alternate" hreflang="en" href="https://padamu1.github.io/Threadrove/">
 <link rel="alternate" hreflang="ko" href="https://padamu1.github.io/Threadrove/ko/">
 <link rel="alternate" hreflang="x-default" href="https://padamu1.github.io/Threadrove/">
 <meta property="og:title" content="Threadrove – AI coding workspace for Claude Code and Codex CLI">
-<meta property="og:description" content="Work with Claude Code, Codex CLI and ACP agents in one project room. See screenshots, demos and illustrated explanations in a single report.">
+<meta property="og:description" content="Work with Claude Code, Codex CLI and ACP agents in one project room. Feedback goes to each task owner. Visual reports show what changed and what still needs attention.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://padamu1.github.io/Threadrove/">
-<meta property="og:image" content="https://padamu1.github.io/Threadrove/room-en.png?v=399">
-<link rel="stylesheet" href="style.css?v=388">
+<meta property="og:image" content="https://padamu1.github.io/Threadrove/room-en.png?v=3100">
+<link rel="stylesheet" href="style.css?v=3100">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Threadrove",
   "url": "https://padamu1.github.io/Threadrove/",
-  "description": "Work with Claude Code, Codex CLI and ACP agents in one project room. See screenshots, demos and illustrated explanations in a single report.",
-  "softwareVersion": "3.9.9",
+  "description": "Work with Claude Code, Codex CLI and ACP agents in one project room. Feedback goes to each task owner. Visual reports show what changed and what still needs attention.",
+  "softwareVersion": "3.10.0",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": [
     "Windows",
     "macOS"
   ],
   "downloadUrl": "https://github.com/padamu1/Threadrove/releases/latest",
-  "screenshot": "https://padamu1.github.io/Threadrove/room-en.png?v=399",
+  "screenshot": "https://padamu1.github.io/Threadrove/room-en.png?v=3100",
   "sameAs": "https://github.com/padamu1/Threadrove"
 }
 </script>
@@ -39,31 +39,56 @@
 <main>
 <section>
 <div>
-<small>v3.9.9 &nbsp; / &nbsp; Windows &nbsp; / &nbsp; macOS</small>
+<small>v3.10.0 &nbsp; / &nbsp; Windows &nbsp; / &nbsp; macOS</small>
 <h1>Threadrove</h1>
-<p>Work with Claude Code, Codex CLI and ACP agents in one project room. See screenshots, demos and illustrated explanations in a single report.</p>
+<p>Work with Claude Code, Codex CLI and ACP agents in one project room. Feedback goes to each task owner. Visual reports show what changed and what still needs attention.</p>
 <a class="primary" href="https://github.com/padamu1/Threadrove/releases/latest">Download Threadrove ↓</a>
 <a href="https://github.com/padamu1/Threadrove/blob/main/README.md">Setup guide ↗</a>
+<div class="demo">
+<strong>Try a scenario from a sample order report</strong>
+<div class="choices">
+<a href="room-en.png?v=3100" data-alt="Order report comparing two alerts with one when printing fails" data-result="Retrying just the print job cuts the number of alerts from two to one." aria-controls="preview result" aria-current="true">Print fails</a>
+<a href="room-en-alert.png?v=3100" data-alt="Order report showing one label instead of two after an alert fails" data-result="Retrying just the alert keeps the original label and avoids printing a second one." aria-controls="preview result">Alert fails</a>
+<a href="room-en-normal.png?v=3100" data-alt="Order report showing one alert for both successful workflows" data-result="Both workflows finish packing the order without a retry." aria-controls="preview result">Both succeed</a>
 </div>
-<a href="room-en.png?v=399"><img width="1374" height="869" src="room-en.png?v=399" alt="A report shows that a photo is queued for upload and advises keeping the original on the phone"></a>
+<p id="result" aria-live="polite">Retrying just the print job cuts the number of alerts from two to one.</p>
+</div>
+</div>
+<a id="preview" href="room-en.png?v=3100"><img width="1374" height="1308" src="room-en.png?v=3100" alt="Order report comparing two alerts with one when printing fails"></a>
 </section>
 <aside>
-<h2>“Can I delete the original from my phone?”</h2>
-<p>In this example, the photo is still in the upload queue. The red mark shows where the transfer stopped. Keep the original until the photo appears in the cloud.</p>
+<h2>What if the same issue comes up three times?</h2>
+<p>That review stops. The issue stays open while independent work continues. The participant explains what they tried, where they got stuck and what to check next. Turn on Request report to see that explanation alongside the relevant result.</p>
 </aside>
 <article>
-<h2>What’s new in 3.9.9</h2>
+<h2>What’s new in 3.10.0</h2>
 <dl>
-<div><dt>See the demo in context</dt>
-<dd>Turn on Request report in room settings. The manager can select up to three screenshots, videos or files shared by participants for the current request.</dd></div>
-<div><dt>Follow the illustration</dt>
-<dd>Even without a screenshot, Threadrove can draw available choices or trace a transfer using the conversation. Look for the Illustration label.</dd></div>
-<div><dt>Keep a copy</dt>
-<dd>Click a picture to enlarge it. Download the report as HTML with illustrations and image previews. Save original files and videos separately from the room.</dd></div>
+<div><dt>Feedback for each owner</dt>
+<dd>As each participant finishes, enabled reviewers check the relevant code, interface or artwork. They send feedback directly to the participant responsible for the change.</dd></div>
+<div><dt>Limits for each task</dt>
+<dd>In Room Settings, open Review to set a limit that includes the first check. New rooms default to two requests per validator per participant task. Existing rooms keep their limits.</dd></div>
+<div><dt>Compare outcomes</dt>
+<dd>When the order of steps matters, switch scenarios to compare two paths side by side. Download the report as HTML to keep all the scenarios together.</dd></div>
 </dl>
-<a href="https://github.com/padamu1/Threadrove/releases/tag/v3.9.9">3.9.9 release notes and downloads ↗</a>
+<a href="https://github.com/padamu1/Threadrove/releases/tag/v3.10.0">3.10.0 release notes and downloads ↗</a>
 </article>
 </main>
 <footer><a href="https://github.com/padamu1/Threadrove">padamu1 / Threadrove</a><a href="https://github.com/padamu1/Threadrove/releases">Release notes</a></footer>
+<script>
+const choices = document.querySelectorAll('.choices a');
+const preview = document.getElementById('preview');
+const image = preview.querySelector('img');
+for (const choice of choices) {
+  choice.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    for (const item of choices) item.removeAttribute('aria-current');
+    choice.setAttribute('aria-current', 'true');
+    preview.href = image.src = choice.href;
+    image.alt = choice.dataset.alt;
+    document.getElementById('result').textContent = choice.dataset.result;
+  });
+}
+</script>
 </body>
 </html>
